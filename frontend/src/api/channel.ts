@@ -21,6 +21,12 @@ export const channelTypeNames: Record<string, string> = {
   telegram: 'Telegram Bot',
   discord: 'Discord',
   feishu_bot: '飞书群机器人',
+  onebot: 'OneBot v11（QQ）',
+  qq_official: 'QQ 官方机器人',
+  line: 'LINE',
+  kook: 'KOOK',
+  matrix: 'Matrix',
+  satori: 'Satori',
 }
 
 // isIngestType 入向接入通道：仅接收推送，不能作为主动发送/投递目标

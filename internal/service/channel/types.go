@@ -27,6 +27,12 @@ var ValidChannelTypes = map[string]string{
 	"telegram":      "Telegram Bot",
 	"discord":       "Discord",
 	"feishu_bot":    "飞书群机器人",
+	"onebot":        "OneBot v11（QQ）",
+	"qq_official":   "QQ 官方机器人",
+	"line":          "LINE",
+	"kook":          "KOOK",
+	"matrix":        "Matrix",
+	"satori":        "Satori",
 }
 
 // isIngestChannelType 入向接入通道：仅接收推送、不能主动发送，也不能作为投递目标
@@ -67,6 +73,12 @@ func getTypeDescription(t string) string {
 		"telegram":      "Telegram Bot：支持双向收发（长轮询接收 + sendMessage 发送），可配置自动回复模板",
 		"discord":       "Discord 通道：支持 Webhook（只需 URL）和 Bot Application（需 Token，支持 Embed 富文本）",
 		"feishu_bot":    "飞书自定义机器人（群 Webhook）：发送 text/post/interactive 消息到飞书群，支持签名校验",
+		"onebot":        "OneBot v11 HTTP API：通过 NapCat/Lagrange 等协议端发送 QQ 群/私聊消息",
+		"qq_official":   "QQ 官方机器人：频道/群/单聊文本消息（app_id + client_secret）",
+		"line":          "LINE Messaging API：Push Message 文本消息",
+		"kook":          "KOOK 机器人：频道/私聊文本或 KMarkdown",
+		"matrix":        "Matrix：向指定 Room 发送 m.text 消息",
+		"satori":        "Satori 协议：通过 message.create 发送消息（可对接 OneBot 等实现）",
 	}
 	if d, ok := descs[t]; ok {
 		return d
@@ -193,6 +205,39 @@ func getTypeConfigSchema(t string) string {
 			{"key":"webhook_url","label":"Webhook 地址","type":"string","required":true,"placeholder":"飞书群自定义机器人 Webhook 地址"},
 			{"key":"sign_secret","label":"签名密钥","type":"password","required":false,"placeholder":"加签模式的密钥（可选）"},
 			{"key":"msg_type","label":"默认消息类型","type":"select","options":["text","post","interactive"],"default":"text","required":false}
+		]}`,
+		"onebot": `{"fields":[
+			{"key":"api_base","label":"OneBot HTTP API 地址","type":"string","required":true,"placeholder":"如 http://127.0.0.1:3000"},
+			{"key":"access_token","label":"Access Token","type":"password","required":false},
+			{"key":"target_type","label":"目标类型","type":"select","options":["group","private"],"default":"group","required":true},
+			{"key":"target_id","label":"目标 ID","type":"string","required":true,"placeholder":"群号或 QQ 号"}
+		]}`,
+		"qq_official": `{"fields":[
+			{"key":"app_id","label":"App ID","type":"string","required":true},
+			{"key":"app_secret","label":"App Secret","type":"password","required":true},
+			{"key":"target_type","label":"目标类型","type":"select","options":["channel","group","c2c"],"default":"channel","required":true},
+			{"key":"target_id","label":"目标 ID","type":"string","required":true,"placeholder":"频道 ID / 群 OpenID / 用户 OpenID"},
+			{"key":"msg_id","label":"被动回复 msg_id","type":"string","required":false,"placeholder":"可选，回复指定消息时使用"}
+		]}`,
+		"line": `{"fields":[
+			{"key":"channel_access_token","label":"Channel Access Token","type":"password","required":true},
+			{"key":"target_id","label":"目标 ID","type":"string","required":true,"placeholder":"用户/群/房间 ID"}
+		]}`,
+		"kook": `{"fields":[
+			{"key":"token","label":"Bot Token","type":"password","required":true},
+			{"key":"target_type","label":"目标类型","type":"select","options":["group","person"],"default":"group","required":true},
+			{"key":"channel_id","label":"频道/用户 ID","type":"string","required":true},
+			{"key":"msg_type","label":"默认消息类型","type":"select","options":["text","kmarkdown"],"default":"text","required":false}
+		]}`,
+		"matrix": `{"fields":[
+			{"key":"homeserver_url","label":"Homeserver 地址","type":"string","required":true,"placeholder":"如 https://matrix.org"},
+			{"key":"access_token","label":"Access Token","type":"password","required":true},
+			{"key":"room_id","label":"Room ID","type":"string","required":true,"placeholder":"如 !abc:matrix.org"}
+		]}`,
+		"satori": `{"fields":[
+			{"key":"api_base","label":"Satori API 地址","type":"string","required":true,"placeholder":"如 http://127.0.0.1:5600/v1"},
+			{"key":"token","label":"Token","type":"password","required":true},
+			{"key":"channel_id","label":"Channel ID","type":"string","required":true}
 		]}`,
 	}
 	if s, ok := schemas[t]; ok {

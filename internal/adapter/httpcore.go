@@ -12,16 +12,41 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"net/url"
+	"strings"
 	"time"
 
 	"github.com/oekit/pkg/httpjson"
+	"github.com/oekit/tracing/httpotel"
 	"github.com/yi-nology/octopus/internal/infra"
 )
 
 // sharedHttpClient 出站共享客户端（infra 单例：SSRF 拨号 + trace 透传）。
 var sharedHttpClient = infra.OutboundHTTPClient()
+
+// loopbackHTTPClient 仅供「用户显式配置为回环地址」的适配器使用（OneBot 等本地
+// 协议端）。不挂 SSRF 拨号校验，但调用方必须先校验主机确为回环，防止变成任意
+// 内网 POST 原语（同 OpenClaw gateway_url 的边界）。
+var loopbackHTTPClient = &http.Client{
+	Transport: httpotel.WrapTransport(http.DefaultTransport),
+}
+
+// isLoopbackURL 判断 URL 是否指向本机回环（localhost / 127.0.0.0/8 / ::1）。
+// 仅接受字面量主机，不做 DNS 解析（避免 DNS rebinding 面）。
+func isLoopbackURL(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return false
+	}
+	host := u.Hostname()
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
 
 // maxAdapterResponseBytes 适配器响应体读取上限。IM/Webhook API 的正常响应是
 // 小 JSON；异常/恶意端点刷屏时防内存放大（超出部分截断，ResponseBody 仅用于
@@ -41,7 +66,12 @@ func httpDo(ctx context.Context, method, url string, body []byte, headers map[st
 // 响应头随 RawResponse 透出）：限容读体 + Truncated 可观测 + drainBody 连接
 // 复用与全矩阵同一份实现；err 仍只代表传输层失败。
 func httpDoWithHeader(ctx context.Context, method, url string, body []byte, headers map[string]string) (int, http.Header, string, error) {
-	raw, err := httpjson.DoRaw(ctx, sharedHttpClient, httpjson.Request{
+	return httpDoWithClient(ctx, sharedHttpClient, method, url, body, headers)
+}
+
+// httpDoWithClient 同 httpDoWithHeader，可指定 HTTP 客户端（loopback 例外路径）。
+func httpDoWithClient(ctx context.Context, client *http.Client, method, url string, body []byte, headers map[string]string) (int, http.Header, string, error) {
+	raw, err := httpjson.DoRaw(ctx, client, httpjson.Request{
 		Method: method,
 		URL:    url,
 		Body:   body,
@@ -124,13 +154,23 @@ func (c *bizCodes) err(apiName string) error {
 // RetryAfter。仅网络层错误置 result.Error；业务判定由调用方（checkBizCode 或
 // 自定义检查）完成。
 func doPostJSON(ctx context.Context, url string, payload []byte, start time.Time) *ChannelSendResult {
+	return doHTTPPostWithHeaders(ctx, url, payload, jsonHeaders, start)
+}
+
+// doHTTPPostWithHeaders 同 doPostJSON，但允许调用方覆盖请求头（Authorization 等）。
+func doHTTPPostWithHeaders(ctx context.Context, url string, payload []byte, headers map[string]string, start time.Time) *ChannelSendResult {
+	return doHTTPPostWithHeadersUsing(ctx, sharedHttpClient, url, payload, headers, start)
+}
+
+// doHTTPPostWithHeadersUsing 同 doHTTPPostWithHeaders，可指定 HTTP 客户端（回环例外路径）。
+func doHTTPPostWithHeadersUsing(ctx context.Context, client *http.Client, url string, payload []byte, headers map[string]string, start time.Time) *ChannelSendResult {
 	result := &ChannelSendResult{}
-	statusCode, headers, respBody, err := httpDoWithHeader(ctx, http.MethodPost, url, payload, jsonHeaders)
+	statusCode, respHeaders, respBody, err := httpDoWithClient(ctx, client, http.MethodPost, url, payload, headers)
 
 	result.Duration = time.Since(start).Milliseconds()
 	result.StatusCode = statusCode
 	result.ResponseBody = respBody
-	result.RetryAfter = parseRetryAfterHeader(headers)
+	result.RetryAfter = parseRetryAfterHeader(respHeaders)
 	result.Error = err
 	return result
 }

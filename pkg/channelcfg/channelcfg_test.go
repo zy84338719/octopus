@@ -27,6 +27,12 @@ func TestGetSensitiveFieldsRegistry(t *testing.T) {
 		"telegram":      {"bot_token"},
 		"discord":       {"bot_token"},
 		"feishu_bot":    {"sign_secret"},
+		"onebot":        {"access_token"},
+		"qq_official":   {"app_secret"},
+		"line":          {"channel_access_token"},
+		"kook":          {"token"},
+		"matrix":        {"access_token"},
+		"satori":        {"token"},
 	}
 
 	// 全字段打上唯一标记，返回的指针解引用后必须等于对应标记
@@ -35,6 +41,7 @@ func TestGetSensitiveFieldsRegistry(t *testing.T) {
 		"access_key": "v-ak", "access_secret": "v-as", "app_secret": "v-appsec",
 		"secret": "v-sec", "app_secret_dt": "v-dt", "hook_token": "v-hook",
 		"bot_secret": "v-botsec", "access_token": "v-at", "bot_token": "v-bt",
+		"channel_access_token": "v-cat",
 	}
 	var c ChannelConfig
 	c.SignSecret = markers["sign_secret"]
@@ -49,6 +56,7 @@ func TestGetSensitiveFieldsRegistry(t *testing.T) {
 	c.BotSecret = markers["bot_secret"]
 	c.AccessToken = markers["access_token"]
 	c.BotToken = markers["bot_token"]
+	c.ChannelAccessToken = markers["channel_access_token"]
 
 	for channelType, wantFields := range cases {
 		fields := c.GetSensitiveFields(channelType)

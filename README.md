@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Go 1.26+](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go)](go.mod)
 
-消息模板平台 + 消息发送通知平台：管理消息模板、通道配置、定时任务、发送日志，支持 17 种通道类型（Webhook / 邮件 / 飞书 / 企业微信 / 钉钉 / Telegram / Slack / Discord / 微信 ClawBot / OpenClaw 等），内置 **Prometheus / zeus 任务 / 智能体（zcode、codex、cc 等）三类告警接入**与声明式路由编排。
+消息模板平台 + 消息发送通知平台：管理消息模板、通道配置、定时任务、发送日志，支持 23 种通道类型（Webhook / 邮件 / 飞书 / 企业微信 / 钉钉 / Telegram / Slack / Discord / 微信 ClawBot / OneBot（QQ）/ QQ 官方机器人 / LINE / KOOK / Matrix / Satori / OpenClaw 等），内置 **Prometheus / zeus 任务 / 智能体（zcode、codex、cc 等）三类告警接入**与声明式路由编排。
 
 技术栈：CloudWeGo Hertz · Go · GORM (MySQL/SQLite/PostgreSQL) · Redis · Nacos · Vue 3 + TypeScript（前端构建产物内嵌进二进制，单文件部署）。
 

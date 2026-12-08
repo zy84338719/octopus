@@ -96,6 +96,15 @@ type ChannelConfig struct {
 	// feishu_bot 类型（飞书自定义机器人 Webhook）
 	// WebhookUrl 复用上方 webhook_url 字段；SignSecret 复用上方 sign_secret 字段；MsgType 复用上方 msg_type 字段
 
+	// onebot / qq_official / line / kook / matrix / satori 等接入方式共用字段
+	ApiBase            string `json:"api_base,omitempty"`             // OneBot / Satori HTTP API 根地址
+	TargetType         string `json:"target_type,omitempty"`          // onebot: group/private; qq_official: channel/group/c2c; kook: group/person
+	TargetId           string `json:"target_id,omitempty"`            // 目标群/用户/频道 ID（onebot/qq_official/line）
+	HomeserverUrl      string `json:"homeserver_url,omitempty"`       // Matrix homeserver
+	RoomId             string `json:"room_id,omitempty"`              // Matrix room ID
+	ChannelAccessToken string `json:"channel_access_token,omitempty"` // LINE Messaging API channel access token
+	MsgId              string `json:"msg_id,omitempty"`               // QQ 官方被动回复的 msg_id（可选）
+
 	// prometheus / zeus / agent 类型（接入通道：接收 Alertmanager/Grafana、zeus 任务或智能体平台推送并转发到目标通道）
 	// Token 复用上方 token 字段作为接入凭证 — 该类型下 token 为 URL 路径凭证，明文存储，不参与加密
 	TargetChannelIds []uint `json:"target_channel_ids,omitempty"` // 告警实际投递的通道 ID 列表
@@ -209,6 +218,18 @@ func (c *ChannelConfig) GetSensitiveFields(channelType string) []*string {
 		return []*string{&c.BotToken}
 	case "feishu_bot":
 		return []*string{&c.SignSecret}
+	case "onebot":
+		return []*string{&c.AccessToken}
+	case "qq_official":
+		return []*string{&c.AppSecret}
+	case "line":
+		return []*string{&c.ChannelAccessToken}
+	case "kook":
+		return []*string{&c.Token}
+	case "matrix":
+		return []*string{&c.AccessToken}
+	case "satori":
+		return []*string{&c.Token}
 	default:
 		return nil
 	}

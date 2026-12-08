@@ -174,7 +174,7 @@ internal/
   adapter/                       # Channel adapter pattern (multi-channel send)
                                  #   库化边界：零 internal/models 依赖（ChannelView/BotTypeView 接口 +
                                  #   channelcfg 契约），可整体抽为独立 module（仅剩建仓搬运）
-    channel_adapter.go           #   ChannelAdapter/ChannelView interface + registry（17 通道类型全量注册）+ WebhookAdapter
+    channel_adapter.go           #   ChannelAdapter/ChannelView interface + registry（23 通道类型全量注册）+ WebhookAdapter
     adapter.go                   #   MsgType 契约（text/markdown/card）
     email_adapter.go             #   SMTP email adapter
     wechat_app_adapter.go        #   WeChat app message adapter
@@ -229,7 +229,7 @@ deploy/                          # k8s manifests (image tag must be updated per 
 ## Data Model
 
 ### Core Tables
-- `channel` — 统一通道管理（17 种类型见 Supported Channel Types）
+- `channel` — 统一通道管理（23 种类型见 Supported Channel Types）
 - `msg_template` — 消息模板（平台无关，Go Template 语法，含变量定义）
 - `bot_type` — 平台类型定义（含 payload 模板、签名方式）
 - `task_timer` — 定时任务配置（消息模板 + 目标通道 + 变量/内容源；cron 调度在 zeus task 侧，trigger_token 回调执行）
@@ -491,6 +491,12 @@ octopus TaskService.TriggerByToken（启用的任务中常数时间匹配 token�
 | `weixin_claw` | WeixinClawAdapter | to_user_id, reply_template_id, bot_token（扫码绑定）——微信 ClawBot/iLink 个人号双向机器人，长轮询收消息 + 自动回复模板 |
 | `openclaw` | OpenClawAdapter | hook_token, gateway_url(默认 127.0.0.1:18789), agent_key, session_key —— 通知交由 OpenClaw agent 投递到微信/飞书等渠道 |
 | `feishu_bot` | FeishuBotAdapter | webhook_url——飞书群机器人（webhook 出站） |
+| `onebot` | OneBotAdapter | api_base, access_token(可选), target_type(group/private), target_id——OneBot v11 HTTP API（NapCat/Lagrange） |
+| `qq_official` | QQOfficialAdapter | app_id, app_secret, target_type(channel/group/c2c), target_id, msg_id(可选)——QQ 官方机器人 |
+| `line` | LineAdapter | channel_access_token, target_id——LINE Messaging API Push |
+| `kook` | KookAdapter | token, target_type(group/person), channel_id, msg_type(text/kmarkdown)——KOOK 机器人 |
+| `matrix` | MatrixAdapter | homeserver_url, access_token, room_id——Matrix m.text |
+| `satori` | SatoriAdapter | api_base, token, channel_id——Satori message.create |
 | `slack` | SlackAdapter | webhook_url 或 bot_token+channel |
 | `telegram` | TelegramAdapter | bot_token, chat_id——双向 bot（agentcmd 确认指令注入） |
 | `discord` | DiscordAdapter | webhook_url 或 bot_token+channel_id |

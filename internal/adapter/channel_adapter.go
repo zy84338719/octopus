@@ -103,6 +103,12 @@ func InitChannelAdapters() {
 	RegisterChannelAdapter("telegram", NewTelegramAdapter())
 	RegisterChannelAdapter("discord", NewDiscordAdapter())
 	RegisterChannelAdapter("feishu_bot", NewFeishuBotAdapter())
+	RegisterChannelAdapter("onebot", NewOneBotAdapter())
+	RegisterChannelAdapter("qq_official", NewQQOfficialAdapter())
+	RegisterChannelAdapter("line", NewLineAdapter())
+	RegisterChannelAdapter("kook", NewKookAdapter())
+	RegisterChannelAdapter("matrix", NewMatrixAdapter())
+	RegisterChannelAdapter("satori", NewSatoriAdapter())
 	// sms 适配器需要云 SDK 依赖，后续按需添加
 }
 
