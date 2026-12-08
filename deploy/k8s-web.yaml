@@ -1,0 +1,81 @@
+# octopus web 入口（OpenResty）：托管前端 SPA + 反向代理后端 API 与登录链路
+#
+# 入口切换说明：
+#   - 浏览器/用户入口 → octopus-web（本清单，NodePort）
+#   - octopus 原有 NodePort 30898 暂时保留（集成方直连 API / 回退），切换稳定后可改 ClusterIP
+#   - PASSPORT_UPSTREAM 需按集群内登录服务的实际 Service 地址修改
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: octopus-web
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: octopus-web
+  template:
+    metadata:
+      labels:
+        app: octopus-web
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      containers:
+        - name: openresty
+          # 部署前更新为当前构建 tag：ghcr.io/zy84338719/octopus-web:main-$(git rev-parse --short HEAD)
+          image: ghcr.io/zy84338719/octopus-web:main-0000000
+          imagePullPolicy: Always
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534   # nobody：监听 8080 非特权端口，pid/temp 均在 /tmp
+            runAsGroup: 65534
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: OCTOPUS_UPSTREAM
+              value: "http://octopus.default.svc.cluster.local:8080"
+            # 按集群内登录服务实际地址修改（与 Nacos 里 octopus 的 passport_base_url 同源）
+            - name: PASSPORT_UPSTREAM
+              value: "http://passport.default.svc.cluster.local:8080"
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /ping     # 经 nginx 转发 octopus /ping，同时验证代理链路
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: octopus-web
+  namespace: default
+spec:
+  type: NodePort
+  selector:
+    app: octopus-web
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      nodePort: 30899

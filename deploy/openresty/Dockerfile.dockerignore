@@ -1,0 +1,25 @@
+# octopus-web 镜像专用 ignore（BuildKit per-Dockerfile，覆盖根 .dockerignore）
+# 需要保留 frontend/（镜像内构建 SPA）与 deploy/openresty/（配置与入口脚本）
+.git
+.idea
+logs/
+data/
+*.log
+*.db
+output/
+design_exports/
+frontend/node_modules
+.qoder/
+octopus_design.pen
+ANALYSIS_SUMMARY.txt
+ARCHITECTURE_ANALYSIS.md
+README_ANALYSIS.md
+Makefile
+# 本地凭据 / 构建产物
+.docker-cfg/
+.env
+.env.*
+*.env
+/octopus
+/octopus_test_bin
+**/.DS_Store

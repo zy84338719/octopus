@@ -1,0 +1,113 @@
+# ============================================================
+# octopus 生产 Nacos 配置模板（粘贴到 Nacos 控制台对应命名空间的
+# dataId=octopus / group=DEFAULT_GROUP）。替换 <CHANGE_ME> 项。
+# 鉴权由 zeus 统一网关 + iam 负责，octopus 从 X-Auth-* 头读取身份。
+#
+# ⚠ 键名必须与 internal/config/config.go 的 struct tag 一致（2026-09-30 修复：
+#   此前模板的 host/user/dbname 与结构体 path/username/db-name 不匹配，照抄会
+#   以空连接参数起服）。改键名前先对结构体。
+# ============================================================
+Name: octopus-api
+Host: 0.0.0.0
+Port: 8080
+
+# ── 敏感字段加密密钥（channel 凭证 AES-256-GCM，pkg/crypto）────
+# 必配：缺密钥时保存带敏感字段的通道直接报错（fail-fast，不再明文
+# 降级入库）。任意长度字符串（内部补零/截断到 32 字节）；配置后勿
+# 随意更换——存量密文依赖此钥解密（解不出会原样透传）。
+# 轮换：新钥填 encryption_key、旧钥填 encryption_old_keys（仅解密，
+# 最多 8 把），存量密文编辑保存即用新钥重封；全量重封后清空旧钥。
+encryption_key: "<CHANGE_ME 敏感字段加密密钥>"
+# encryption_old_keys:
+#   - "<CHANGE_ME 历史密钥>"
+
+# ── MySQL（生产默认）────────────────────────────────────────
+# config 是追加到 DSN 的驱动参数，三项均为必需：
+#   parseTime=true  时间列扫描回 time.Time（缺省 false 会拿到 []byte 报 Scan 错）
+#   loc=Local       时间时区
+#   charset=utf8mb4 中文与 emoji
+database:
+  driver: mysql
+  enable: true
+  path: mysql-primary.databases.svc.cluster.local   # 主机（结构体键名即 path）
+  port: "3306"
+  username: octopus
+  password: "<CHANGE_ME 数据库密码>"
+  db-name: octopus
+  max-idle-conns: 10
+  max-open-conns: 100
+  config: "parseTime=true&loc=Local&charset=utf8mb4"
+
+# ── PostgreSQL 变体（换库时替换上面的 database 块）────────────
+# database:
+#   driver: postgres
+#   enable: true
+#   path: postgres.databases.svc.cluster.local        # 主机
+#   port: "5432"
+#   username: octopus
+#   password: "<CHANGE_ME 数据库密码>"
+#   db-name: octopus
+#   max-idle-conns: 10
+#   max-open-conns: 100
+#   config: "sslmode=disable"                          # 集群内可按需启用 sslmode=require
+
+# ── Redis（注意 addr 是单键 host:port 形式，非 host/port 两键）──
+redis:
+  enable: true
+  addr: redis.databases.svc.cluster.local:6379
+  password: "<CHANGE_ME Redis 密码>"
+  db: 3
+
+# zeus 统一网关鉴权：鉴权由 zeus 网关 + iam 负责，octopus 从 X-Auth-* 头读取身份。
+# 前置：zeus 网关已部署并注册 octopus 路由（gateway/lua/gateway/config.lua）
+zeus:
+  admin_role_ids: "1"  # X-Auth-Role-IDs 包含此 ID 则视为 admin（与 iam role 表对齐）
+  # 网关信任头立证（opt-in，默认关闭）：开启后 X-Auth-* 必须过 HMAC-SHA256
+  # 签名（+90s 时间窗）或内网来源验证，防直连伪造冒充身份。
+  # 锁步启用：zeus 网关须先配 GATEWAY_HMAC_SECRET（契约 B1，2026-11-12 已就绪）
+  # 并与本 secret 同值，否则带身份头的请求全部 401；网关 secret 为空=不签名。
+  # 生产建议 trust_loopback: false（签名是唯一立证，同机进程冒充面关死）。
+  # 改动需重启生效（启动期定版）。
+  # ⚠️ 生产必须启用：NodePort 30898 可绕过 zeus 网关直连后端，关闭该开关
+  #    等于任何能到达节点 IP 的人都能伪造 X-Auth-* 冒充用户/管理员。
+  # gateway_trust:
+  #   enabled: true
+  #   secret: ${ZEUS_GATEWAY_HMAC_SECRET:}
+  #   trust_loopback: false
+  #   trusted_sources: ["10.0.0.0/8"]
+
+# ── 对内 RPC（Kitex，服务间调用专用；对外仍是 hz HTTP）──────────
+# k8s 统一 RPC 9090（未配默认即 9090）；契约 idl/octopus_rpc.thrift。
+# rpc:
+#   port: 9090
+
+# ── 出站 SSRF 防护豁免（默认全不豁免 = 最严；启动时生效，热更需重启）──
+# 自建集群里 webhook 通道常需指向内网工具（内网 IM 网关/Alertmanager 回调），
+# 默认防护拒绝全部私网目标——按需显式豁免，不要为省事全局放开：
+# outbound:
+#   allow_private: false            # true = 放行全部内网/loopback（仅限内网可信环境）
+#   allow_cidrs: ["10.20.0.0/16"]   # 按网段豁免；文法非法启动即失败
+#   allow_domains: ["hooks.corp.example"]  # 按域名豁免（含子域）
+
+nacos:
+  addr: nacos.default.svc.cluster.local:8848
+  namespace_id: default
+  group: DEFAULT_GROUP
+  data_id: octopus
+
+# ── NNS 服务发现（oekit NNS，S2S 标准路径）──────────────────
+# enabled=true 是启动自注册的前提：HTTP 短名 octopus（Port）+ RPC 名
+# octopus-rpc（rpc.port）**分名注册**（NNS Instance 单端口模型，双端点各占
+# 一个服务名）；消费方经 rpcx.NewClient(nnsc.ServiceClient()) 按 octopus-rpc
+# 解析（见 idl/octopus_rpc.thrift / AGENTS.md）。
+# mock_mode 仅本地开发用（不连 Nacos、无注册器，静态实例是唯一数据源）——
+# 生产勿开，开了也不会注册。services 是出站依赖（如内容源 moyu-server/crawler）
+# 的静态实例回退，注册中心不可用时兜底；生产走注册中心发现可留空。
+nns:
+  enabled: true
+  # mock_mode: false
+  # services:
+  #   moyu-server:
+  #     static_instances:
+  #       - ip: 10.20.1.10
+  #         port: 8080

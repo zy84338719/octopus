@@ -1,0 +1,48 @@
+# IDL 外手写路由补录表（thrift2openapi -extra-routes，oekit/kitex#288 收编面）。
+# 与 AGENTS.md「手写豁免路由的理由」对应：/api/v2/user/info（网关身份回显，
+# 保持 hz 路由器外注册）+ 探活×4（组织共享约定）。文档对全部注册路由
+# 100% 覆盖的承诺落点；security 三态：[]=免 JWT，bearerAuth=挂鉴权，缺省=跟随全局。
+- method: GET
+  path: /api/v2/user/info
+  tag: Identity
+  summary: UserInfo
+  description: 当前登录身份。数据来自网关注入的 X-Auth-* 头（zeus 统一网关鉴权），
+    不额外调用 zeus RPC。有意保持手写豁免：不登记 RBAC 码点，
+    否则无授权的普通用户将无法渲染身份。
+  data:
+    userId: {type: string}
+    username: {type: string}
+    role: {type: string}
+  responses:
+    "400": 参数错误 / 无效 token
+    "401": 未登录或 token 失效（免 JWT 路由无此响应）
+  security:
+    - bearerAuth: []
+- method: GET
+  path: /ping
+  tag: Infra
+  summary: Ping
+  description: 探活（ekit 组织共享模块注册，非包络响应）
+  plain: true
+  security: []
+- method: GET
+  path: /health
+  tag: Infra
+  summary: Health
+  description: 健康检查（ekit 组织共享模块注册）
+  plain: true
+  security: []
+- method: GET
+  path: /metrics
+  tag: Infra
+  summary: Metrics
+  description: Prometheus 指标（ekit 组织共享模块注册）
+  plain: true
+  security: []
+- method: GET
+  path: /buildVersion
+  tag: Infra
+  summary: BuildVersion
+  description: 构建版本信息（ekit 组织共享模块注册）
+  plain: true
+  security: []

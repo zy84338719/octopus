@@ -1,0 +1,33 @@
+.git
+.github
+.idea
+logs/
+deploy/
+*.log
+.qoder/
+frontend/
+data/
+*.db
+output/
+design_exports/
+octopus_design.pen
+octopus-application.json
+ANALYSIS_SUMMARY.txt
+ARCHITECTURE_ANALYSIS.md
+README_ANALYSIS.md
+Makefile
+# vendor 目录绝不进构建上下文：go 1.14+ 见 vendor/ 会自动切 vendor 构建，
+# stale vendor 直接打挂 Docker 构建（构建一律走 go mod download）
+vendor/
+# 本地工具产物
+.zcode/
+.mimosa/
+.v2c/
+.cache/
+.video_agent/
+node_modules/
+# 本地 Docker 凭据 / 打包产物 / 操作系统垃圾文件
+.docker-cfg/
+/octopus
+/octopus_test_bin
+**/.DS_Store

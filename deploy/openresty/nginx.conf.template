@@ -1,0 +1,70 @@
+# octopus web 入口（OpenResty）—— nginx 配置模板
+# ${OCTOPUS_UPSTREAM} / ${PASSPORT_UPSTREAM} 由 entrypoint.sh 用环境变量渲染。
+# 以非 root 运行（k8s runAsNonRoot），pid/temp 全部落在 /tmp。
+
+worker_processes auto;
+pid /tmp/nginx.pid;
+error_log /dev/stderr warn;
+
+events {
+    worker_connections 2048;
+}
+
+http {
+    include /usr/local/openresty/nginx/conf/mime.types;
+    default_type application/octet-stream;
+    access_log /dev/stdout;
+    sendfile on;
+    tcp_nopush on;
+    keepalive_timeout 65;
+    client_body_temp_path /tmp/client_body;
+    proxy_temp_path /tmp/proxy;
+    client_max_body_size 1m;
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+    server {
+        listen 8080;
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+
+        # ── 登录链路：同源转发 zeus passport（免 CORS；认证逻辑完全在 passport）──
+        # /api/v2/zeus-auth/login → ${PASSPORT_UPSTREAM}/api/v1/passport/auth/login
+        location /api/v2/zeus-auth/ {
+            proxy_pass ${PASSPORT_UPSTREAM}/api/v1/passport/auth/;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_connect_timeout 5s;
+            proxy_read_timeout 30s;
+        }
+
+        # ── 业务 API + Swagger + 探活 → octopus 后端 ──
+        location ~ ^/(api/|swagger/|openapi\.yaml$|ping$|health$|metrics$|buildVersion$) {
+            proxy_pass ${OCTOPUS_UPSTREAM};
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_connect_timeout 5s;
+            proxy_read_timeout 60s;
+        }
+
+        # ── 前端静态资源：内容哈希文件名，永久缓存 ──
+        location /assets/ {
+            add_header Cache-Control "public, max-age=31536000, immutable";
+            try_files $uri =404;
+        }
+
+        # ── SPA history 路由回退 ──
+        location / {
+            add_header Cache-Control "no-cache";
+            try_files $uri /index.html;
+        }
+    }
+}

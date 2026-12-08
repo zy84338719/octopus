@@ -1,0 +1,45 @@
+# ============================================================
+# octopus 预编译二进制镜像
+#
+# 用途: 常规 Dockerfile 在 builder 阶段要 `go mod download`；受限网络环境
+#       可改走「本机交叉编译 + 只打包二进制」这条路。
+#
+# 用法:
+#   # 1. 本机交叉编译
+#   CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+#     go build -mod=mod -ldflags "-s -w" -o /tmp/octopus-amd64 .
+#
+#   # 2. 组装构建上下文 (app / etc / script 必须齐)
+#   mkdir -p /tmp/octx && cp /tmp/octopus-amd64 /tmp/octx/app
+#   cp -r etc script /tmp/octx/ && cp deploy/Dockerfile.prebuilt /tmp/octx/Dockerfile
+#
+#   # 3. 构建并推送
+#   docker buildx build --platform linux/amd64 \
+#     --build-arg REGISTRY=<registry> \
+#     -t <registry>/<owner>/octopus:<tag> --push /tmp/octx
+#
+# 前端产物 public/ 已内嵌进二进制(go:embed), 不需要单独构建前端。
+# ============================================================
+ARG REGISTRY=docker.io
+ARG ALPINE_VERSION=3.21
+# BASE_IMAGE 单独可覆盖: 经典 builder(DOCKER_BUILDKIT=0) 对带 registry 前缀的
+# FROM 会强制回源解析 manifest，即使本地已有该镜像；此时用本地 tag 更稳。
+#   docker tag <registry>/library/alpine:3.21 octopus-base:amd64
+#   docker build --build-arg BASE_IMAGE=octopus-base:amd64 ...
+ARG BASE_IMAGE=${REGISTRY}/library/alpine:${ALPINE_VERSION}
+FROM ${BASE_IMAGE}
+
+RUN apk add --no-cache ca-certificates tzdata && \
+    ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
+    echo "Asia/Shanghai" > /etc/timezone
+ENV TZ=Asia/Shanghai
+
+WORKDIR /app
+COPY app ./app
+COPY etc ./etc
+COPY script/bootstrap.sh .
+RUN chmod +x bootstrap.sh
+
+EXPOSE 8080 9090
+ENTRYPOINT ["./bootstrap.sh"]
+CMD ["prod"]

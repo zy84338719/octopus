@@ -1,0 +1,10 @@
+title = "octopus"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Frontend build output may contain minified strings that look like keys"
+paths = [
+  '''public/assets/''',
+]

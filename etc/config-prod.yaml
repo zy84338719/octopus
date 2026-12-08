@@ -1,0 +1,13 @@
+# Prod 环境配置 - 最小化本地配置
+# 完整配置从 Nacos 加载，此处仅保留 Nacos 引导信息
+
+# Nacos 配置中心
+nacos:
+  addr: nacos.default.svc.cluster.local:8848
+  namespace_id: default
+  group: DEFAULT_GROUP
+  data_id: octopus
+  username: nacos
+  # 密码从环境变量注入（k8s 通过 secretKeyRef 注入 octopus-secret/nacos-password）
+  password: ${NACOS_PASSWORD:}
+  service_name: octopus

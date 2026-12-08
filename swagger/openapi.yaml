@@ -1,0 +1,3170 @@
+openapi: 3.0.3
+info:
+    title: Octopus 消息平台 API
+    description: 消息模板平台 + 多通道发送通知平台。鉴权两种方式：1. Bearer JWT（管理类接口，经 zeus 统一网关）；2. URL token 凭证（webhook 接入 / 任务触发，免 JWT）。响应统一包络 {code, data, message, trace_id}，code=0 表示成功。对接细节见仓库 AGENTS.md 的 API Overview。
+    version: 1.0.0
+servers:
+    - url: /
+paths:
+    /api/v2/task/create:
+        post:
+            summary: TaskCreate
+            tags:
+                - TaskV2Service
+            operationId: TaskV2Service.TaskCreate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                name:
+                                    type: string
+                                specialData:
+                                    type: string
+                                status:
+                                    type: string
+                                cron:
+                                    type: string
+                                holidayTactics:
+                                    type: string
+                                username:
+                                    type: string
+                                templateId:
+                                    type: integer
+                                    format: int64
+                                channelId:
+                                    type: integer
+                                    format: int64
+                                variables:
+                                    type: string
+                                digestWindowHours:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - name
+                                - status
+                                - holidayTactics
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_task.TimerTaskItem'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/task/update:
+        post:
+            summary: TaskUpdate
+            tags:
+                - TaskV2Service
+            operationId: TaskV2Service.TaskUpdate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                                name:
+                                    type: string
+                                specialData:
+                                    type: string
+                                status:
+                                    type: string
+                                cron:
+                                    type: string
+                                holidayTactics:
+                                    type: string
+                                username:
+                                    type: string
+                                templateId:
+                                    type: integer
+                                    format: int64
+                                channelId:
+                                    type: integer
+                                    format: int64
+                                variables:
+                                    type: string
+                                digestWindowHours:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/base.Empty'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/task/delete:
+        post:
+            summary: TaskDelete
+            tags:
+                - TaskV2Service
+            operationId: TaskV2Service.TaskDelete
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/base.Empty'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/task/list:
+        get:
+            summary: TaskList
+            tags:
+                - TaskV2Service
+            operationId: TaskV2Service.TaskList
+            parameters:
+                - name: name
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: startCreatedAt
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int64
+                - name: endCreatedAt
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int64
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageSize
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+                - name: keyword
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_task.TaskListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/task/detail:
+        get:
+            summary: TaskDetail
+            tags:
+                - TaskV2Service
+            operationId: TaskV2Service.TaskDetail
+            parameters:
+                - name: id
+                  in: query
+                  required: true
+                  schema:
+                    type: integer
+                    format: int64
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_task.TimerTaskItem'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/task/batch:
+        post:
+            summary: TaskBatch
+            tags:
+                - TaskV2Service
+            operationId: TaskV2Service.TaskBatch
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                ids:
+                                    type: array
+                                    items:
+                                        type: integer
+                                        format: int64
+                            required:
+                                - ids
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/base.Empty'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/task/test:
+        post:
+            summary: TaskTest
+            tags:
+                - TaskV2Service
+            operationId: TaskV2Service.TaskTest
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_task.TaskTestResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/task/trigger/{token}:
+        post:
+            summary: TaskTrigger
+            description: zeus task 到点回调触发一次发送（token 即任务凭证，免 JWT，见 catalog.SkipPrefixes）
+            tags:
+                - TaskV2Service
+            operationId: TaskV2Service.TaskTrigger
+            parameters:
+                - name: token
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: zeus task 到点回调触发一次发送（token 即任务凭证，免 JWT，见 catalog.SkipPrefixes）
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_task.TaskTriggerResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+            security: []
+    /api/v2/content/sources:
+        get:
+            summary: ContentSources
+            tags:
+                - ContentV2Service
+            operationId: ContentV2Service.ContentSources
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_content.ContentSourcesResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/content/preview:
+        post:
+            summary: ContentPreview
+            tags:
+                - ContentV2Service
+            operationId: ContentV2Service.ContentPreview
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                type:
+                                    type: string
+                                config:
+                                    type: string
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_content.ContentPreviewResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/platform/create:
+        post:
+            summary: PlatformCreate
+            tags:
+                - PlatformV2Service
+            operationId: PlatformV2Service.PlatformCreate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                name:
+                                    type: string
+                                desc:
+                                    type: string
+                                icon:
+                                    type: string
+                                payload_templates:
+                                    type: string
+                                default_headers:
+                                    type: string
+                                http_method:
+                                    type: string
+                                signature_method:
+                                    type: string
+                                config_schema:
+                                    type: string
+                                demo_info:
+                                    type: string
+                                creator_id:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - name
+                                - payload_templates
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_platform.PlatformItem'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/platform/update:
+        post:
+            summary: PlatformUpdate
+            tags:
+                - PlatformV2Service
+            operationId: PlatformV2Service.PlatformUpdate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                type:
+                                    type: integer
+                                    format: int64
+                                name:
+                                    type: string
+                                desc:
+                                    type: string
+                                icon:
+                                    type: string
+                                payload_templates:
+                                    type: string
+                                default_headers:
+                                    type: string
+                                http_method:
+                                    type: string
+                                signature_method:
+                                    type: string
+                                config_schema:
+                                    type: string
+                                demo_info:
+                                    type: string
+                            required:
+                                - type
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_platform.PlatformItem'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/platform/delete:
+        post:
+            summary: PlatformDelete
+            tags:
+                - PlatformV2Service
+            operationId: PlatformV2Service.PlatformDelete
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                type:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - type
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/base.Empty'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/platform/list:
+        get:
+            summary: PlatformList
+            tags:
+                - PlatformV2Service
+            operationId: PlatformV2Service.PlatformList
+            parameters:
+                - name: creator_id
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int64
+                - name: system_only
+                  in: query
+                  required: false
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_platform.PlatformListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/platform/detail:
+        get:
+            summary: PlatformDetail
+            tags:
+                - PlatformV2Service
+            operationId: PlatformV2Service.PlatformDetail
+            parameters:
+                - name: type
+                  in: query
+                  required: true
+                  schema:
+                    type: integer
+                    format: int64
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_platform.PlatformItem'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/platform/preview:
+        post:
+            summary: PlatformPreview
+            tags:
+                - PlatformV2Service
+            operationId: PlatformV2Service.PlatformPreview
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                platform_type:
+                                    type: integer
+                                    format: int64
+                                payload_template:
+                                    type: string
+                                content:
+                                    type: string
+                                msg_type:
+                                    type: string
+                                extra:
+                                    type: string
+                            required:
+                                - content
+                                - msg_type
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_platform.PlatformPreviewResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/sendlog/list:
+        get:
+            summary: SendLogList
+            tags:
+                - SendLogV2Service
+            operationId: SendLogV2Service.SendLogList
+            parameters:
+                - name: taskId
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int64
+                - name: status
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: platformType
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: startTime
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: endTime
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageSize
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_send_log.SendLogListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/sendlog/stats:
+        get:
+            summary: SendLogStats
+            tags:
+                - SendLogV2Service
+            operationId: SendLogV2Service.SendLogStats
+            parameters:
+                - name: startTime
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: endTime
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_send_log.SendLogStatsResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/msg-template/list:
+        get:
+            summary: MsgTemplateList
+            tags:
+                - MsgTemplateV2Service
+            operationId: MsgTemplateV2Service.MsgTemplateList
+            parameters:
+                - name: category
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_msg_template.MsgTemplateListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/msg-template/create:
+        post:
+            summary: MsgTemplateCreate
+            tags:
+                - MsgTemplateV2Service
+            operationId: MsgTemplateV2Service.MsgTemplateCreate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                name:
+                                    type: string
+                                templateContent:
+                                    type: string
+                                variables:
+                                    type: string
+                                category:
+                                    type: string
+                                description:
+                                    type: string
+                            required:
+                                - name
+                                - templateContent
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_msg_template.MsgTemplateItem'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/msg-template/update:
+        post:
+            summary: MsgTemplateUpdate
+            tags:
+                - MsgTemplateV2Service
+            operationId: MsgTemplateV2Service.MsgTemplateUpdate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                                name:
+                                    type: string
+                                templateContent:
+                                    type: string
+                                variables:
+                                    type: string
+                                category:
+                                    type: string
+                                description:
+                                    type: string
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/base.Empty'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/msg-template/delete:
+        post:
+            summary: MsgTemplateDelete
+            tags:
+                - MsgTemplateV2Service
+            operationId: MsgTemplateV2Service.MsgTemplateDelete
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/base.Empty'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/list:
+        get:
+            summary: ChannelList
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.ChannelList
+            parameters:
+                - name: type
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageSize
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_channel.ChannelListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/create:
+        post:
+            summary: ChannelCreate
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.ChannelCreate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                name:
+                                    type: string
+                                type:
+                                    type: string
+                                description:
+                                    type: string
+                                config:
+                                    type: string
+                                refId:
+                                    type: integer
+                                    format: int64
+                                status:
+                                    type: integer
+                                    format: int32
+                            required:
+                                - name
+                                - type
+                                - config
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_channel.ChannelItem'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/update:
+        post:
+            summary: ChannelUpdate
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.ChannelUpdate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                                name:
+                                    type: string
+                                description:
+                                    type: string
+                                config:
+                                    type: string
+                                status:
+                                    type: integer
+                                    format: int32
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/base.Empty'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/delete:
+        post:
+            summary: ChannelDelete
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.ChannelDelete
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/base.Empty'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/test:
+        post:
+            summary: ChannelTest
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.ChannelTest
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_channel.ChannelTestResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/types:
+        get:
+            summary: ChannelTypes
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.ChannelTypes
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_channel.ChannelTypesResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/weixin_claw/{id}/qrcode:
+        get:
+            summary: WeixinClawQRCode
+            description: 微信 ClawBot 扫码绑定（iLink 登录二维码 → 轮询确认 → 持久化 bot_token）
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.WeixinClawQRCode
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: int64
+            responses:
+                "200":
+                    description: 微信 ClawBot 扫码绑定（iLink 登录二维码 → 轮询确认 → 持久化 bot_token）
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_channel.WeixinClawQRCodeResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/weixin_claw/{id}/qrcode.png:
+        get:
+            summary: WeixinClawQRCodePNG
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.WeixinClawQRCodePNG
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: int64
+                - name: url
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_channel.WeixinClawQRCodePNGResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/channel/weixin_claw/{id}/bind/status:
+        get:
+            summary: WeixinClawBindStatus
+            tags:
+                - ChannelV2Service
+            operationId: ChannelV2Service.WeixinClawBindStatus
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: int64
+                - name: qrcode
+                  in: query
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_channel.WeixinClawBindStatusResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/send:
+        post:
+            summary: Send
+            tags:
+                - SendV2Service
+            operationId: SendV2Service.Send
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                templateId:
+                                    type: integer
+                                    format: int64
+                                channelIds:
+                                    type: array
+                                    items:
+                                        type: integer
+                                        format: int64
+                                variables:
+                                    type: object
+                                    additionalProperties:
+                                        type: string
+                                msgType:
+                                    type: string
+                            required:
+                                - channelIds
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_send.SendResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/send/quick:
+        post:
+            summary: SendQuick
+            tags:
+                - SendV2Service
+            operationId: SendV2Service.SendQuick
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                channelId:
+                                    type: integer
+                                    format: int64
+                                content:
+                                    type: string
+                                msgType:
+                                    type: string
+                            required:
+                                - channelId
+                                - content
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_send.SendQuickResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/webhook/alert/{token}:
+        post:
+            summary: WebhookAlertChannel
+            description: |-
+                告警接入通道：token 为通道配置中的接入凭证（URL 路径参数），
+                按通道类型解析 prometheus/grafana/zeus/agent payload 后扇出到目标通道
+            tags:
+                - WebhookV2Service
+            operationId: WebhookV2Service.WebhookAlertChannel
+            parameters:
+                - name: token
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: template_id
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int64
+            responses:
+                "200":
+                    description: 告警接入通道：token 为通道配置中的接入凭证（URL 路径参数），
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_webhook.WebhookAlertChannelResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+            security: []
+    /api/v2/inbox/list:
+        get:
+            summary: InboxList
+            tags:
+                - InboxV2Service
+            operationId: InboxV2Service.InboxList
+            parameters:
+                - name: unreadOnly
+                  in: query
+                  required: false
+                  schema:
+                    type: boolean
+                - name: source
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: priority
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageSize
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_inbox.InboxListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/inbox/read:
+        post:
+            summary: InboxRead
+            tags:
+                - InboxV2Service
+            operationId: InboxV2Service.InboxRead
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                ids:
+                                    type: array
+                                    description: ids 与 all 二选一：all=true 标记全部未读
+                                    items:
+                                        type: integer
+                                        format: int64
+                                all:
+                                    type: boolean
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_inbox.InboxReadResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/inbox/unread_count:
+        get:
+            summary: InboxUnreadCount
+            tags:
+                - InboxV2Service
+            operationId: InboxV2Service.InboxUnreadCount
+            parameters:
+                - name: req
+                  in: query
+                  required: false
+                  schema:
+                    $ref: '#/components/schemas/base.Empty'
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_inbox.InboxUnreadCountResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/subscriber/list:
+        get:
+            summary: SubscriberList
+            tags:
+                - SubscriberV2Service
+            operationId: SubscriberV2Service.SubscriberList
+            parameters:
+                - name: req
+                  in: query
+                  required: false
+                  schema:
+                    $ref: '#/components/schemas/base.Empty'
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_subscriber.SubscriberListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/subscriber/create:
+        post:
+            summary: SubscriberCreate
+            tags:
+                - SubscriberV2Service
+            operationId: SubscriberV2Service.SubscriberCreate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                uid:
+                                    type: string
+                                displayName:
+                                    type: string
+                                channels:
+                                    type: array
+                                    items:
+                                        type: integer
+                                        format: int64
+                                sources:
+                                    type: array
+                                    items:
+                                        type: string
+                                quietStartMin:
+                                    type: integer
+                                    format: int32
+                                quietEndMin:
+                                    type: integer
+                                    format: int32
+                                enabled:
+                                    type: boolean
+                            required:
+                                - uid
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_subscriber.SubscriberActionResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/subscriber/update:
+        post:
+            summary: SubscriberUpdate
+            tags:
+                - SubscriberV2Service
+            operationId: SubscriberV2Service.SubscriberUpdate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                                displayName:
+                                    type: string
+                                channels:
+                                    type: array
+                                    items:
+                                        type: integer
+                                        format: int64
+                                sources:
+                                    type: array
+                                    items:
+                                        type: string
+                                quietStartMin:
+                                    type: integer
+                                    format: int32
+                                quietEndMin:
+                                    type: integer
+                                    format: int32
+                                enabled:
+                                    type: boolean
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_subscriber.SubscriberActionResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/subscriber/delete:
+        post:
+            summary: SubscriberDelete
+            tags:
+                - SubscriberV2Service
+            operationId: SubscriberV2Service.SubscriberDelete
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_subscriber.SubscriberActionResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/apikey/list:
+        get:
+            summary: ApiKeyList
+            description: 集成方 API Key 管理（创建响应一次性返回明文 key，库内只存哈希）
+            tags:
+                - ApiKeyV2Service
+            operationId: ApiKeyV2Service.ApiKeyList
+            parameters:
+                - name: req
+                  in: query
+                  required: false
+                  schema:
+                    $ref: '#/components/schemas/base.Empty'
+            responses:
+                "200":
+                    description: 集成方 API Key 管理（创建响应一次性返回明文 key，库内只存哈希）
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_apikey.ApiKeyListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/apikey/create:
+        post:
+            summary: ApiKeyCreate
+            tags:
+                - ApiKeyV2Service
+            operationId: ApiKeyV2Service.ApiKeyCreate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                name:
+                                    type: string
+                                rateLimitPerMin:
+                                    type: integer
+                                    format: int32
+                            required:
+                                - name
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_apikey.ApiKeyCreateResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/apikey/update:
+        post:
+            summary: ApiKeyUpdate
+            tags:
+                - ApiKeyV2Service
+            operationId: ApiKeyV2Service.ApiKeyUpdate
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                                name:
+                                    type: string
+                                rateLimitPerMin:
+                                    type: integer
+                                    format: int32
+                                enabled:
+                                    type: boolean
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_apikey.ApiKeyActionResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/apikey/delete:
+        post:
+            summary: ApiKeyDelete
+            tags:
+                - ApiKeyV2Service
+            operationId: ApiKeyV2Service.ApiKeyDelete
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_apikey.ApiKeyActionResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/ext/send/quick:
+        post:
+            summary: ExtQuickSend
+            description: 集成方快速发送：X-API-Key 凭证鉴权（octopus KeyAuth 中间件），免网关 JWT
+            tags:
+                - ExtV2Service
+            operationId: ExtV2Service.ExtQuickSend
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                channelId:
+                                    type: integer
+                                    format: int64
+                                content:
+                                    type: string
+                                msgType:
+                                    type: string
+                            required:
+                                - channelId
+                                - content
+            responses:
+                "200":
+                    description: 集成方快速发送：X-API-Key 凭证鉴权（octopus KeyAuth 中间件），免网关 JWT
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_send.SendQuickResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/ext/agent/ack:
+        get:
+            summary: ExtAgentAck
+            description: agent 侧回传：agent hooks 脚本轮询会话确认结果（X-API-Key 凭证，scope = key 归属人）
+            tags:
+                - ExtV2Service
+            operationId: ExtV2Service.ExtAgentAck
+            parameters:
+                - name: session_id
+                  in: query
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: agent 侧回传：agent hooks 脚本轮询会话确认结果（X-API-Key 凭证，scope = key 归属人）
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_agent_session.AgentSessionAckResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/agent/session/list:
+        get:
+            summary: AgentSessionList
+            tags:
+                - AgentSessionV2Service
+            operationId: AgentSessionV2Service.AgentSessionList
+            parameters:
+                - name: agent
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: state
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: priority
+                  in: query
+                  required: false
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageSize
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: 成功响应
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_agent_session.AgentSessionListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/agent/session/confirm:
+        post:
+            summary: AgentSessionConfirm
+            description: 网页端会话确认（与 IM 指令 ok/deny/done 同一状态机；POST 需权限码 octopus:agent:write）
+            tags:
+                - AgentSessionV2Service
+            operationId: AgentSessionV2Service.AgentSessionConfirm
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                                action:
+                                    type: string
+                                    description: ok = 确认（回到运行态）；deny = 拒绝（终结，可带原因）；done = 结束
+                                reason:
+                                    type: string
+                            required:
+                                - id
+                                - action
+            responses:
+                "200":
+                    description: 网页端会话确认（与 IM 指令 ok/deny/done 同一状态机；POST 需权限码 octopus:agent:write）
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_agent_session.AgentSessionConfirmResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/alert/ticket/list:
+        get:
+            summary: AlertTicketList
+            description: 告警工单列表（firing/resolved 过滤 + 分页）
+            tags:
+                - AlertTicketV2Service
+            operationId: AlertTicketV2Service.AlertTicketList
+            parameters:
+                - name: status
+                  in: query
+                  description: firing / resolved；空 = 全部
+                  required: false
+                  schema:
+                    type: string
+                - name: source
+                  in: query
+                  description: prometheus / grafana / zeus
+                  required: false
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageSize
+                  in: query
+                  required: false
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: 告警工单列表（firing/resolved 过滤 + 分页）
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_alert_ticket.AlertTicketListResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/alert/ticket/resolve:
+        post:
+            summary: AlertTicketResolve
+            description: 手动关单（误报终结；POST 需权限码 octopus:alert:write）
+            tags:
+                - AlertTicketV2Service
+            operationId: AlertTicketV2Service.AlertTicketResolve
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                id:
+                                    type: integer
+                                    format: int64
+                                reason:
+                                    type: string
+                            required:
+                                - id
+            responses:
+                "200":
+                    description: 手动关单（误报终结；POST 需权限码 octopus:alert:write）
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        $ref: '#/components/schemas/octopus_alert_ticket.AlertTicketResolveResp'
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /api/v2/user/info:
+        get:
+            summary: UserInfo
+            description: 当前登录身份。数据来自网关注入的 X-Auth-* 头（zeus 统一网关鉴权）， 不额外调用 zeus RPC。有意保持手写豁免：不登记 RBAC 码点， 否则无授权的普通用户将无法渲染身份。
+            tags:
+                - Identity
+            responses:
+                "200":
+                    description: UserInfo
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                description: 统一响应包络（-envelope：code,message,data,trace_id）
+                                properties:
+                                    code:
+                                        type: integer
+                                        format: int32
+                                        description: 业务码，0=成功
+                                    message:
+                                        type: string
+                                        description: 错误信息，成功时为空
+                                    data:
+                                        type: object
+                                        properties:
+                                            role:
+                                                type: string
+                                            userId:
+                                                type: string
+                                            username:
+                                                type: string
+                                    trace_id:
+                                        type: string
+                                        description: 链路追踪 ID
+                                required:
+                                    - code
+                                    - message
+                "400":
+                    description: 参数错误 / 无效 token
+                "401":
+                    description: 未登录或 token 失效（免 JWT 路由无此响应）
+            security:
+                - bearerAuth: []
+    /ping:
+        get:
+            summary: Ping
+            description: 探活（ekit 组织共享模块注册，非包络响应）
+            tags:
+                - Infra
+            responses:
+                "200":
+                    description: Ping
+                    content:
+                        text/plain:
+                            schema:
+                                type: string
+            security: []
+    /health:
+        get:
+            summary: Health
+            description: 健康检查（ekit 组织共享模块注册）
+            tags:
+                - Infra
+            responses:
+                "200":
+                    description: Health
+                    content:
+                        text/plain:
+                            schema:
+                                type: string
+            security: []
+    /metrics:
+        get:
+            summary: Metrics
+            description: Prometheus 指标（ekit 组织共享模块注册）
+            tags:
+                - Infra
+            responses:
+                "200":
+                    description: Metrics
+                    content:
+                        text/plain:
+                            schema:
+                                type: string
+            security: []
+    /buildVersion:
+        get:
+            summary: BuildVersion
+            description: 构建版本信息（ekit 组织共享模块注册）
+            tags:
+                - Infra
+            responses:
+                "200":
+                    description: BuildVersion
+                    content:
+                        text/plain:
+                            schema:
+                                type: string
+            security: []
+components:
+    schemas:
+        octopus_task.TimerTaskItem:
+            type: object
+            description: ─── TimerTask 数据结构 ──────────────────────────────────────────────────────
+            properties:
+                id:
+                    type: integer
+                    format: int64
+                name:
+                    type: string
+                jobKey:
+                    type: string
+                specialData:
+                    type: string
+                status:
+                    type: string
+                holidayTactics:
+                    type: string
+                triggerTime:
+                    type: integer
+                    format: int64
+                username:
+                    type: string
+                createdAt:
+                    type: integer
+                    format: int64
+                updatedAt:
+                    type: integer
+                    format: int64
+                templateId:
+                    type: integer
+                    format: int64
+                channelId:
+                    type: integer
+                    format: int64
+                variables:
+                    type: string
+                digestWindowHours:
+                    type: integer
+                    format: int64
+                triggerToken:
+                    type: string
+        base.Empty:
+            type: object
+            properties: {}
+        octopus_task.TaskListResp:
+            type: object
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_task.TaskTestResp:
+            type: object
+            properties:
+                executed:
+                    type: boolean
+        octopus_task.TaskTriggerResp:
+            type: object
+            properties:
+                executed:
+                    type: boolean
+                message:
+                    type: string
+        octopus_content.ContentSourcesResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties: {}
+        octopus_content.ContentPreviewResp:
+            type: object
+            properties:
+                type:
+                    type: string
+                data:
+                    type: string
+        octopus_platform.PlatformItem:
+            type: object
+            description: ─── Platform 数据结构 ────────────────────────────────────────────────────────
+            properties:
+                id:
+                    type: integer
+                    format: int64
+                name:
+                    type: string
+                type:
+                    type: integer
+                    format: int64
+                desc:
+                    type: string
+                demo_info:
+                    type: string
+                icon:
+                    type: string
+                config_schema:
+                    type: string
+                payload_templates:
+                    type: string
+                default_headers:
+                    type: string
+                http_method:
+                    type: string
+                signature_method:
+                    type: string
+                is_system:
+                    type: boolean
+                creator_id:
+                    type: integer
+                    format: int64
+                created_at:
+                    type: integer
+                    format: int64
+                updated_at:
+                    type: integer
+                    format: int64
+        octopus_platform.PlatformListResp:
+            type: object
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_platform.PlatformPreviewResp:
+            type: object
+            properties:
+                rendered_payload:
+                    type: string
+        octopus_send_log.SendLogListResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_send_log.SendLogStatsResp:
+            type: object
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_msg_template.MsgTemplateListResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_msg_template.MsgTemplateItem:
+            type: object
+            properties:
+                id:
+                    type: integer
+                    format: int64
+                name:
+                    type: string
+                templateContent:
+                    type: string
+                variables:
+                    type: string
+                category:
+                    type: string
+                description:
+                    type: string
+                isDefault:
+                    type: boolean
+                creatorId:
+                    type: string
+                createdAt:
+                    type: string
+                updatedAt:
+                    type: string
+        octopus_channel.ChannelListResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_channel.ChannelItem:
+            type: object
+            description: ─── Channel 数据结构 ─────────────────────────────────────────────────────
+            properties:
+                id:
+                    type: integer
+                    format: int64
+                name:
+                    type: string
+                type:
+                    type: string
+                description:
+                    type: string
+                config:
+                    type: string
+                refId:
+                    type: integer
+                    format: int64
+                status:
+                    type: integer
+                    format: int32
+                isDefault:
+                    type: boolean
+                creatorId:
+                    type: string
+                createdAt:
+                    type: string
+                updatedAt:
+                    type: string
+        octopus_channel.ChannelTestResp:
+            type: object
+            properties:
+                success:
+                    type: boolean
+                message:
+                    type: string
+        octopus_channel.ChannelTypesResp:
+            type: object
+            properties: {}
+        octopus_channel.WeixinClawQRCodeResp:
+            type: object
+            properties:
+                qrcode:
+                    type: string
+                url:
+                    type: string
+            required:
+                - qrcode
+                - url
+        octopus_channel.WeixinClawQRCodePNGResp:
+            type: object
+            properties:
+                image:
+                    type: string
+                    format: byte
+            required:
+                - image
+        octopus_channel.WeixinClawBindStatusResp:
+            type: object
+            properties:
+                status:
+                    type: string
+            required:
+                - status
+        octopus_send.SendResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties:
+                total:
+                    type: integer
+                    format: int32
+                success:
+                    type: integer
+                    format: int32
+                failed:
+                    type: integer
+                    format: int32
+        octopus_send.SendQuickResp:
+            type: object
+            properties:
+                status:
+                    type: string
+                error:
+                    type: string
+                duration:
+                    type: integer
+                    format: int64
+                statusCode:
+                    type: integer
+                    format: int32
+        octopus_webhook.WebhookAlertChannelResp:
+            type: object
+            properties:
+                success:
+                    type: boolean
+                message:
+                    type: string
+                sentCount:
+                    type: integer
+                    format: int32
+        octopus_inbox.InboxListResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties:
+                total:
+                    type: integer
+                    format: int64
+                unreadCount:
+                    type: integer
+                    format: int64
+        octopus_inbox.InboxReadResp:
+            type: object
+            properties:
+                marked:
+                    type: integer
+                    format: int64
+        octopus_inbox.InboxUnreadCountResp:
+            type: object
+            properties:
+                count:
+                    type: integer
+                    format: int64
+        octopus_subscriber.SubscriberListResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_subscriber.SubscriberActionResp:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        octopus_apikey.ApiKeyListResp:
+            type: object
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_apikey.ApiKeyCreateResp:
+            type: object
+            description: CreateResp.key 为明文密钥，仅创建响应返回一次（库内只存哈希）
+            properties:
+                success:
+                    type: boolean
+                key:
+                    type: string
+        octopus_apikey.ApiKeyActionResp:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        octopus_agent_session.AgentSessionAckResp:
+            type: object
+            properties:
+                sessionId:
+                    type: string
+                agent:
+                    type: string
+                state:
+                    type: string
+        octopus_agent_session.AgentSessionListResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_agent_session.AgentSessionConfirmResp:
+            type: object
+            properties:
+                success:
+                    type: boolean
+                message:
+                    type: string
+        octopus_alert_ticket.AlertTicketListResp:
+            type: object
+            description: ─── 响应结构 ────────────────────────────────────────────────────────────────
+            properties:
+                total:
+                    type: integer
+                    format: int64
+        octopus_alert_ticket.AlertTicketResolveResp:
+            type: object
+            properties:
+                success:
+                    type: boolean
+    securitySchemes:
+        bearerAuth:
+            type: http
+            description: 全局鉴权（免 JWT 路由见 api.noauth 注解 / -auth-exempt 配置）
+            scheme: bearer
+            bearerFormat: JWT

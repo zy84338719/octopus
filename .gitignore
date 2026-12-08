@@ -1,0 +1,50 @@
+# Build output（仅仓库根目录的二进制，勿匹配 biz/*/octopus 等源码目录）
+/octopus
+/octopus_test_bin
+
+# Logs
+logs/
+*.log
+
+# Data
+data/
+
+# IDE
+.idea/
+.vscode/
+
+# Design files
+*.pen
+design_exports/
+
+# Analysis docs (auto-generated)
+ANALYSIS_SUMMARY.txt
+ARCHITECTURE_ANALYSIS.md
+README_ANALYSIS.md
+
+# OS
+.DS_Store
+
+# Node
+node_modules/
+
+# Go vendor（需要离线可复现构建时临时 go mod vendor 即可）
+vendor/
+
+# Cache
+.cache/
+
+# Agent tooling artifacts
+.zcode/
+.mimosa/
+.v2c/
+.video_agent/
+
+# Local secrets — never commit real credentials or local snapshots
+.env
+.env.*
+*.env
+!*.env.example
+!.env.example
+.docker-cfg/
+octopus-application.json

@@ -1,0 +1,77 @@
+Name: octopus-api
+Host: 0.0.0.0
+# 本地调试端口（各服务独立不撞车）：HTTP 19015 / RPC 19016；k8s 内统一 8080/9090
+Port: 19015
+
+rpc:
+  port: 19016
+
+nacos:
+  addr: 127.0.0.1:8848
+  namespace_id: dev
+  group: DEFAULT_GROUP
+  data_id: octopus
+  username: nacos
+  # 密码从环境变量注入，避免明文入库：export NACOS_PASSWORD=xxx
+  password: ${NACOS_PASSWORD:}
+
+nns:
+  enabled: true
+  mock_mode: true
+  services:
+    moyu-server:
+      static_instances:
+        - ip: 127.0.0.1
+          port: 30888
+    crawler:
+      static_instances:
+        - ip: 127.0.0.1
+          port: 30889
+
+database:
+  driver: sqlite
+  enable: true
+  sqlite-path: data/octopus.db
+
+redis:
+  enable: false
+
+otel:
+  enabled: false
+
+# zeus 统一网关鉴权：鉴权由 zeus 网关 + iam 负责，octopus 从 X-Auth-* 头读取身份。
+# 本地开发需走网关（docker-compose.gateway.yml），无本地鉴权回退。
+zeus:
+  admin_role_ids: "1"  # X-Auth-Role-IDs 包含此 ID 则视为 admin（与 iam role 表对齐）
+  # 网关信任头立证（opt-in，默认关闭=存量信任模型）：开启后呈现 X-Auth-* 的
+  # 请求必须过 HMAC-SHA256 签名（+90s 时间窗）或内网来源立证，防直连伪造。
+  # 密钥与 zeus 网关 GATEWAY_HMAC_SECRET 同值（网关侧空=不签名，锁步启用）；
+  # 生产建议 trust_loopback: false（签名是唯一立证）。改动需重启生效。
+  # gateway_trust:
+  #   enabled: true
+  #   secret: ${ZEUS_GATEWAY_HMAC_SECRET:}
+  #   trusted_sources: ["10.0.0.0/8"]
+  #   trust_loopback: false
+
+# HTTP 服务加固（以下均为默认值，可不配；改动需重启生效）
+# server:
+#   read_timeout_sec: 30      # 读超时（默认 30，收紧 Hertz 内置 3 分钟）
+#   write_timeout_sec: 30     # 写超时
+#   idle_timeout_sec: 120     # keep-alive 空闲超时
+#   max_request_body_mb: 4    # 请求体上限
+
+# 发送链路（以下均为默认值，可不配）
+# dispatch:
+#   async_ingest: true                  # webhook/alert 异步 outbox 投递
+#   worker_interval_sec: 2              # outbox worker 轮询间隔
+#   send_log_retention_days: 0          # 0 = 永久保留
+#   inbox_retention_days: 0             # 收件箱保留期（清理已消化+已读行）；高频事件建议 30~90
+#   agent_session_retention_days: 0     # agent 会话保留期（清理终态 done/error 会话）
+#   alert_ticket_retention_days: 0      # 告警工单保留期（清理 resolved 工单）
+#   ingest_rate_limit_per_min: 120      # 免鉴权入向端点按 token 限速
+#   ingest_rate_limit_disabled: false   # 入站限速开关（仅限内网可信环境关闭）
+
+# 仅本地 sqlite 使用的加密密钥默认值；dev/prod 的密钥在 Nacos 配置中管理
+encryption_key: ${OCTOPUS_ENCRYPTION_KEY:octopus-local-encryption-key-32b}
+# 主密钥轮换期历史钥（仅解密，最多 8 把）；轮换完成后清空
+encryption_old_keys: []
