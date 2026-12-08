@@ -31,15 +31,18 @@ FROM ${BASE_IMAGE}
 
 RUN apk add --no-cache ca-certificates tzdata && \
     ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
-    echo "Asia/Shanghai" > /etc/timezone
+    echo "Asia/Shanghai" > /etc/timezone && \
+    addgroup -g 10001 octopus && \
+    adduser -D -u 10001 -G octopus -h /app octopus
 ENV TZ=Asia/Shanghai
 
 WORKDIR /app
-COPY app ./app
-COPY etc ./etc
-COPY script/bootstrap.sh .
-RUN chmod +x bootstrap.sh
+COPY --chown=10001:10001 app ./app
+COPY --chown=10001:10001 etc ./etc
+COPY --chown=10001:10001 script/bootstrap.sh .
+RUN chmod +x bootstrap.sh && mkdir -p data logs && chown -R 10001:10001 /app
 
+USER 10001:10001
 EXPOSE 8080 9090
 ENTRYPOINT ["./bootstrap.sh"]
 CMD ["prod"]

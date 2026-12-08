@@ -1,6 +1,6 @@
 module github.com/zy84338719/octopus
 
-go 1.26.8
+go 1.26.12
 
 // hz 生成的 biz/model 代码基于 thrift v0.13 旧 API（无 context 参数），升级需重新生成 IDL 模型
 
