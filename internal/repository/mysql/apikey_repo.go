@@ -3,7 +3,7 @@ package mysql
 import (
 	"context"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 
 	"gorm.io/gorm"
 )

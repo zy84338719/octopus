@@ -14,11 +14,11 @@ import (
 
 	"github.com/oekit/logx"
 	"github.com/oekit/pkg/stringx"
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/service/content"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/service/content"
 )
 
 var execLog = logx.NewSlogLogger("octopus")

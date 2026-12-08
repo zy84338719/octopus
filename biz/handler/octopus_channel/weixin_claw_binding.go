@@ -4,9 +4,9 @@ import (
 	"context"
 	"strconv"
 
-	"github.com/zy84338719/octopus/internal/middleware"
-	channelsvc "github.com/zy84338719/octopus/internal/service/channel"
 	mw "github.com/oekit/middleware"
+	"github.com/yi-nology/octopus/internal/middleware"
+	channelsvc "github.com/yi-nology/octopus/internal/service/channel"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

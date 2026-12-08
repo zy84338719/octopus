@@ -12,8 +12,8 @@ import (
 
 	"github.com/oekit/concurrency/async"
 	"github.com/oekit/pkg/stringx"
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // EmailAdapter 通道适配器：SMTP 邮件发送

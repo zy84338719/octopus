@@ -23,7 +23,7 @@ import (
 	"github.com/oekit/logx"
 	mw "github.com/oekit/middleware"
 
-	"github.com/zy84338719/octopus/internal/config"
+	"github.com/yi-nology/octopus/internal/config"
 )
 
 // gatewayLog 立证失败是安全信号（客户端伪造或网关密钥/拓扑漂移）——

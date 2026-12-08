@@ -6,11 +6,11 @@ import (
 	"github.com/oekit/gormx/datatypes"
 	"github.com/oekit/pkg/ptrx"
 
-	submodel "github.com/zy84338719/octopus/biz/model/octopus_subscriber"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	servicecommon "github.com/zy84338719/octopus/internal/service/common"
-	"github.com/zy84338719/octopus/pkg"
+	submodel "github.com/yi-nology/octopus/biz/model/octopus_subscriber"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	servicecommon "github.com/yi-nology/octopus/internal/service/common"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // errInvalid 用户输入校验错误（BizError 400）；未找到走 pkg.NewNotFound

@@ -21,8 +21,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: octopus
-          # 部署前更新为当前构建 tag：ghcr.io/zy84338719/octopus:main-$(git rev-parse --short HEAD)
-          image: ghcr.io/zy84338719/octopus:main-013250e
+          # 部署前更新为当前构建 tag：ghcr.io/yi-nology/octopus:main-$(git rev-parse --short HEAD)
+          image: ghcr.io/yi-nology/octopus:main-013250e
           imagePullPolicy: Always
           securityContext:
             runAsNonRoot: true

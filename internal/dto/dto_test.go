@@ -10,7 +10,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 func TestFromChannel(t *testing.T) {

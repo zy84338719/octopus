@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/oekit/pkg/timex"
-	"github.com/zy84338719/octopus/internal/nnsutil"
+	"github.com/yi-nology/octopus/internal/nnsutil"
 )
 
 func LimitCar(ctx context.Context, city string) string {

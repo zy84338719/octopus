@@ -14,11 +14,11 @@ import (
 
 	"github.com/cloudwego/kitex/pkg/kerrors"
 
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/service/send"
-	tasksvc "github.com/zy84338719/octopus/internal/service/task"
-	octopusrpc "github.com/zy84338719/octopus/kitex_gen/octopusrpc"
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/service/send"
+	tasksvc "github.com/yi-nology/octopus/internal/service/task"
+	octopusrpc "github.com/yi-nology/octopus/kitex_gen/octopusrpc"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // Service OctopusRPCService 的实现。

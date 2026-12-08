@@ -3,11 +3,11 @@ package octopus_apikey
 import (
 	"context"
 
-	apikeymodel "github.com/zy84338719/octopus/biz/model/octopus_apikey"
-	"github.com/zy84338719/octopus/internal/middleware"
-	apikeysvc "github.com/zy84338719/octopus/internal/service/apikey"
 	mw "github.com/oekit/middleware"
 	"github.com/oekit/pkg/ptrx"
+	apikeymodel "github.com/yi-nology/octopus/biz/model/octopus_apikey"
+	"github.com/yi-nology/octopus/internal/middleware"
+	apikeysvc "github.com/yi-nology/octopus/internal/service/apikey"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

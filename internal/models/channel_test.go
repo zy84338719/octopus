@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zy84338719/octopus/pkg/crypto"
+	"github.com/yi-nology/octopus/pkg/crypto"
 )
 
 func TestMain(m *testing.M) {

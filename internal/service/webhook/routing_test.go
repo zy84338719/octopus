@@ -8,7 +8,7 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 func baseCtx() *RuleContext {

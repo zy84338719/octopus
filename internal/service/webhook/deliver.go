@@ -6,8 +6,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // deliveryGroup 一组同内容投递：规则动作产出的渲染结果 + 目标通道

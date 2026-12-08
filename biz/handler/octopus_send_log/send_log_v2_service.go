@@ -3,10 +3,10 @@ package octopus_send_log
 import (
 	"context"
 
-	sendlogmodel "github.com/zy84338719/octopus/biz/model/octopus_send_log"
-	"github.com/zy84338719/octopus/internal/middleware"
-	sendlogsvc "github.com/zy84338719/octopus/internal/service/sendlog"
 	mw "github.com/oekit/middleware"
+	sendlogmodel "github.com/yi-nology/octopus/biz/model/octopus_send_log"
+	"github.com/yi-nology/octopus/internal/middleware"
+	sendlogsvc "github.com/yi-nology/octopus/internal/service/sendlog"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

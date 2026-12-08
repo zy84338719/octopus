@@ -3,11 +3,11 @@ package octopus_task
 import (
 	"context"
 
-	taskmodel "github.com/zy84338719/octopus/biz/model/octopus_task"
-	"github.com/zy84338719/octopus/internal/dto"
-	"github.com/zy84338719/octopus/internal/middleware"
-	tasksvc "github.com/zy84338719/octopus/internal/service/task"
 	mw "github.com/oekit/middleware"
+	taskmodel "github.com/yi-nology/octopus/biz/model/octopus_task"
+	"github.com/yi-nology/octopus/internal/dto"
+	"github.com/yi-nology/octopus/internal/middleware"
+	tasksvc "github.com/yi-nology/octopus/internal/service/task"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

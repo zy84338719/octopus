@@ -4,10 +4,10 @@ import (
 	"context"
 	"github.com/oekit/pkg/ptrx"
 
-	inboxmodel "github.com/zy84338719/octopus/biz/model/octopus_inbox"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/pkg"
+	inboxmodel "github.com/yi-nology/octopus/biz/model/octopus_inbox"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // InboxService 站内收件箱查询/已读（写入在入站接入链路完成）

@@ -3,12 +3,12 @@ package octopus_platform
 import (
 	"context"
 
-	octopus_platform "github.com/zy84338719/octopus/biz/model/octopus_platform"
-	"github.com/zy84338719/octopus/internal/dto"
-	"github.com/zy84338719/octopus/internal/middleware"
-	"github.com/zy84338719/octopus/internal/service/platform"
-	"github.com/zy84338719/octopus/pkg"
 	mw "github.com/oekit/middleware"
+	octopus_platform "github.com/yi-nology/octopus/biz/model/octopus_platform"
+	"github.com/yi-nology/octopus/internal/dto"
+	"github.com/yi-nology/octopus/internal/middleware"
+	"github.com/yi-nology/octopus/internal/service/platform"
+	"github.com/yi-nology/octopus/pkg"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

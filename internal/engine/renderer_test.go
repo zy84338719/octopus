@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 func TestRender_Basic(t *testing.T) {

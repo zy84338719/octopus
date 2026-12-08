@@ -3,8 +3,8 @@ package webhook
 import (
 	"github.com/oekit/logx"
 
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/repository"
 )
 
 var log = logx.NewSlogLogger("octopus")

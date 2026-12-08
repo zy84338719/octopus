@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // legacyPipeline 隐式默认规则：severity 白名单 + ignore_resolved + 单模板渲染 + 静态目标通道。

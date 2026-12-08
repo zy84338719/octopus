@@ -7,9 +7,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	contentmodel "github.com/zy84338719/octopus/biz/model/octopus_content"
-	"github.com/zy84338719/octopus/internal/service/content"
 	mw "github.com/oekit/middleware"
+	contentmodel "github.com/yi-nology/octopus/biz/model/octopus_content"
+	"github.com/yi-nology/octopus/internal/service/content"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

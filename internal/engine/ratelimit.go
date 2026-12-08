@@ -3,7 +3,7 @@ package engine
 import (
 	"encoding/json"
 
-	"github.com/zy84338719/octopus/internal/keyedlimiter"
+	"github.com/yi-nology/octopus/internal/keyedlimiter"
 )
 
 // 各通道类型的默认发送限流（条/分钟），对齐各 IM 平台公开的频控上限：

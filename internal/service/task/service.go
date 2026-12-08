@@ -8,13 +8,13 @@ import (
 
 	"github.com/oekit/pkg/encoding"
 
-	octopus_task "github.com/zy84338719/octopus/biz/model/octopus_task"
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	servicecommon "github.com/zy84338719/octopus/internal/service/common"
-	"github.com/zy84338719/octopus/pkg"
-	"github.com/zy84338719/octopus/pkg/validator"
+	octopus_task "github.com/yi-nology/octopus/biz/model/octopus_task"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	servicecommon "github.com/yi-nology/octopus/internal/service/common"
+	"github.com/yi-nology/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg/validator"
 )
 
 type TaskService struct {

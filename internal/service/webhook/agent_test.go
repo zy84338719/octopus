@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zy84338719/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/engine"
 )
 
 // zcode hook 推送的真实 payload 结构（见 ~/.zcode/hooks/octopus-notify.sh）

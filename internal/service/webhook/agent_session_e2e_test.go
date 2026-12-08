@@ -10,12 +10,12 @@ import (
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 	"gorm.io/gorm"
 
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
-	"github.com/zy84338719/octopus/internal/service/agentcmd"
-	"github.com/zy84338719/octopus/internal/service/webhook"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
+	"github.com/yi-nology/octopus/internal/service/agentcmd"
+	"github.com/yi-nology/octopus/internal/service/webhook"
 )
 
 // repo 测试直连会话仓储（走同一容器实现）

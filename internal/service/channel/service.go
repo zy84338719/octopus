@@ -5,13 +5,13 @@ import (
 	"encoding/json"
 	"fmt"
 
-	channelmodel "github.com/zy84338719/octopus/biz/model/octopus_channel"
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	webhooksvc "github.com/zy84338719/octopus/internal/service/webhook"
-	"github.com/zy84338719/octopus/pkg"
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	channelmodel "github.com/yi-nology/octopus/biz/model/octopus_channel"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	webhooksvc "github.com/yi-nology/octopus/internal/service/webhook"
+	"github.com/yi-nology/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 var (

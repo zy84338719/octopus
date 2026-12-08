@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // TestOpenClawSendRetryAfter OpenClaw 出站经 httpjson.DoRaw：429 响应头

@@ -541,7 +541,7 @@ env 开关：`OCTOPUS_EXT_API_KEY`（/apikeys 页创建）、`OCTOPUS_ACK_TIMEOU
 ## Key Conventions
 
 - **服务间通信（硬约束）**: 服务间调用一律走 **Kitex RPC**（契约 `idl/octopus_rpc.thrift`，
-  生成物 `kitex_gen/` 严禁手改，重生成：`kitex -module github.com/zy84338719/octopus idl/octopus_rpc.thrift`）；
+  生成物 `kitex_gen/` 严禁手改，重生成：`kitex -module github.com/yi-nology/octopus idl/octopus_rpc.thrift`）；
   服务对外（浏览器/集成方/webhook/URL token 回调）一律走 **hz HTTP**（`/api/v2/*`）。
   双栈同进程：k8s 内 hz :8080 + Kitex :9090（集群统一约定）；本地调试 octopus 用
   HTTP 19015 / RPC 19016（各服务独立端口，避免同机撞车）。YAML `rpc.port` 可覆盖 RPC 端口。
@@ -598,7 +598,7 @@ octopus（API 后端，NodePort 30898 暂保留给集成方直连/回退，稳�
 ```
 
 - web 层文件：`deploy/openresty/{nginx.conf.template,entrypoint.sh,Dockerfile}` + `deploy/k8s-web.yaml`
-- 构建：`docker build -f deploy/openresty/Dockerfile -t ghcr.io/zy84338719/octopus-web:main-<sha> .`（前端在镜像内构建；直接调 vite，跳过 embed 存根生成与 vue-tsc）
+- 构建：`docker build -f deploy/openresty/Dockerfile -t ghcr.io/yi-nology/octopus-web:main-<sha> .`（前端在镜像内构建；直接调 vite，跳过 embed 存根生成与 vue-tsc）
 - 上游地址经环境变量渲染：`OCTOPUS_UPSTREAM`（k8s Service DNS）、`PASSPORT_UPSTREAM`（zeus passport Service 地址，**需启动时可解析**，否则 nginx 启动失败）
 - octopus 自身的 SPA embed 托管（spa.go）保留为**本地开发回退**，不依赖网关；k8s 里入口切到 octopus-web 后业务路由不受影响
 - zeus-auth 的业务后端代理（RegisterZeusAuthProxy）保留：无 OpenResty 的环境仍可用；有 OpenResty 时该路径在网关层被拦截，后端路由不会被命中

@@ -3,7 +3,7 @@
 // 服务间通信约束：S2S 一律走本契约（Kitex）；浏览器/集成方/webhook 入口走 hz HTTP
 // （/api/v2/*）。本契约只收对内语义稳定的方法，外部形态（URL token、X-API-Key）不进 RPC。
 //
-// 生成：kitex -module github.com/zy84338719/octopus idl/octopus_rpc.thrift
+// 生成：kitex -module github.com/yi-nology/octopus idl/octopus_rpc.thrift
 // 端口：k8s HTTP 8080 / RPC 9090；本地调试 HTTP 19015 / RPC 19016
 // 发现：oekit NNS，服务名 octopus-rpc（rpcx.NewClient，与 HTTP 短名 octopus 分名注册）
 //

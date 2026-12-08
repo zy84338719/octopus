@@ -7,7 +7,7 @@ import (
 	"errors"
 	client "github.com/cloudwego/kitex/client"
 	kitex "github.com/cloudwego/kitex/pkg/serviceinfo"
-	octopusrpc "github.com/zy84338719/octopus/kitex_gen/octopusrpc"
+	octopusrpc "github.com/yi-nology/octopus/kitex_gen/octopusrpc"
 )
 
 var errInvalidMessageType = errors.New("invalid message type for service method handler")

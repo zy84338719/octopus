@@ -15,10 +15,10 @@ import (
 	"github.com/oekit/concurrency/retry"
 	"gorm.io/gorm"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/testdb"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/testdb"
 )
 
 // fakeChannelAdapter 可编程假适配器：前 failTimes 次调用按 failCode/failErr 失败，之后成功

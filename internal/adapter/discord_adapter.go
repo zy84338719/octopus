@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // DiscordAdapter Discord 通道适配器：支持 Webhook 和 Bot REST API 两种模式。

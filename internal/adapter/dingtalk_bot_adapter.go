@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // DingTalkBotAdapter 钉钉群机器人通道（参考 lenye/pmsg 的消息语义）：

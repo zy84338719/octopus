@@ -3,11 +3,11 @@ package octopus_inbox
 import (
 	"context"
 
-	inboxmodel "github.com/zy84338719/octopus/biz/model/octopus_inbox"
-	"github.com/zy84338719/octopus/internal/middleware"
-	inboxsvc "github.com/zy84338719/octopus/internal/service/inbox"
 	mw "github.com/oekit/middleware"
 	"github.com/oekit/pkg/ptrx"
+	inboxmodel "github.com/yi-nology/octopus/biz/model/octopus_inbox"
+	"github.com/yi-nology/octopus/internal/middleware"
+	inboxsvc "github.com/yi-nology/octopus/internal/service/inbox"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

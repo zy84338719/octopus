@@ -8,9 +8,9 @@ import (
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 	"github.com/oekit/pkg/ptrx"
 
-	"github.com/zy84338719/octopus/internal/models"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
-	"github.com/zy84338719/octopus/internal/testdb"
+	"github.com/yi-nology/octopus/internal/models"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
+	"github.com/yi-nology/octopus/internal/testdb"
 )
 
 // TestRetentionDeleteIsHard 保留期清扫必须物理删除：软删只写 deleted_at，

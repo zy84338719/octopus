@@ -5,7 +5,7 @@ package channel
 
 import (
 	"github.com/oekit/pkg/ptrx"
-	channelmodel "github.com/zy84338719/octopus/biz/model/octopus_channel"
+	channelmodel "github.com/yi-nology/octopus/biz/model/octopus_channel"
 )
 
 var ValidChannelTypes = map[string]string{

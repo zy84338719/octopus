@@ -3,11 +3,11 @@ package octopus_msg_template
 import (
 	"context"
 
-	msgtplmodel "github.com/zy84338719/octopus/biz/model/octopus_msg_template"
-	"github.com/zy84338719/octopus/internal/dto"
-	"github.com/zy84338719/octopus/internal/middleware"
-	msgtplsvc "github.com/zy84338719/octopus/internal/service/msgtemplate"
 	mw "github.com/oekit/middleware"
+	msgtplmodel "github.com/yi-nology/octopus/biz/model/octopus_msg_template"
+	"github.com/yi-nology/octopus/internal/dto"
+	"github.com/yi-nology/octopus/internal/middleware"
+	msgtplsvc "github.com/yi-nology/octopus/internal/service/msgtemplate"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

@@ -10,9 +10,9 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
 )
 
 // ApplyConfirm 状态机语义（状态迁移/ack 元数据/LastAckAction 映射）已在

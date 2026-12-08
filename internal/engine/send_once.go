@@ -9,8 +9,8 @@ import (
 
 	"github.com/oekit/concurrency/breaker"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // errChannelRateLimited 限流配额未获取（无状态码 → IsRetryableSendError 按可重试处理）

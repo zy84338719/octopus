@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/oekit/pkg/httpjson"
-	"github.com/zy84338719/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/infra"
 )
 
 // httpFetchTimeout 数据源 HTTP 抓取的总超时（无调用方 ctx 收口，防悬挂）

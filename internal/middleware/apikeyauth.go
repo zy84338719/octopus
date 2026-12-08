@@ -6,8 +6,8 @@ import (
 	"time"
 
 	mw "github.com/oekit/middleware"
-	"github.com/zy84338719/octopus/internal/keyedlimiter"
-	apikeysvc "github.com/zy84338719/octopus/internal/service/apikey"
+	"github.com/yi-nology/octopus/internal/keyedlimiter"
+	apikeysvc "github.com/yi-nology/octopus/internal/service/apikey"
 
 	"github.com/cloudwego/hertz/pkg/app"
 	"github.com/cloudwego/hertz/pkg/protocol/consts"

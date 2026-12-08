@@ -13,7 +13,7 @@ import (
 	"github.com/oekit/pkg/httpjson"
 	"github.com/oekit/tracing/httpotel"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // OpenClawAdapter OpenClaw AI 助理网关通道：把通知交给本机 OpenClaw

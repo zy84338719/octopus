@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
-	"github.com/zy84338719/octopus/pkg/telegram"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/telegram"
 )
 
 // TelegramAdapter Telegram Bot 通道适配器。

@@ -5,7 +5,7 @@ import (
 
 	"github.com/oekit/pkg/stringx"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 func sanitizeWebhookURL(raw string) string {

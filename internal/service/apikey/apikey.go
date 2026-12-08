@@ -12,10 +12,10 @@ import (
 	"github.com/oekit/pkg/ptrx"
 
 	"github.com/oekit/concurrency/ratelimit"
-	apikeymodel "github.com/zy84338719/octopus/biz/model/octopus_apikey"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/pkg"
+	apikeymodel "github.com/yi-nology/octopus/biz/model/octopus_apikey"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // errInvalid 用户输入校验错误（BizError 400——middleware.Fail 按业务码映射，不落 500）

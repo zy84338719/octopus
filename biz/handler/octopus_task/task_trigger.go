@@ -3,9 +3,9 @@ package octopus_task
 import (
 	"context"
 
-	"github.com/zy84338719/octopus/internal/middleware"
-	tasksvc "github.com/zy84338719/octopus/internal/service/task"
 	mw "github.com/oekit/middleware"
+	"github.com/yi-nology/octopus/internal/middleware"
+	tasksvc "github.com/yi-nology/octopus/internal/service/task"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

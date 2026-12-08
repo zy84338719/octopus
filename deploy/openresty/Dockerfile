@@ -2,7 +2,7 @@
 #
 # 构建（仓库根目录执行，前端构建在镜像内完成）：
 #   docker build -f deploy/openresty/Dockerfile \
-#     -t ghcr.io/zy84338719/octopus-web:main-$(git rev-parse --short HEAD) .
+#     -t ghcr.io/yi-nology/octopus-web:main-$(git rev-parse --short HEAD) .
 #
 # 运行时环境变量：
 #   OCTOPUS_UPSTREAM   octopus 后端地址（k8s 内默认 http://octopus:8080）

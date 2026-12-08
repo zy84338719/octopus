@@ -1,7 +1,7 @@
 package dto
 
 import (
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // FromBotType 平台类型 → 响应结构

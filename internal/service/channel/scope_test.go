@@ -6,8 +6,8 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/testdb"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/testdb"
 )
 
 // TestReferencedChannelsScope 接入通道的目标/降级/路由动作通道与模板引用

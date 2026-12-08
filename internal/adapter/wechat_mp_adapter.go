@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/oekit/pkg/encoding"
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // WechatMpAdapter 通道适配器：微信公众号模板消息

@@ -20,7 +20,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/zy84338719/octopus/internal/config"
+	"github.com/yi-nology/octopus/internal/config"
 )
 
 // fakeConn 只为测试覆盖 RemoteAddr（来源立证的输入）：嵌入 network.Conn

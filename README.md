@@ -1,6 +1,6 @@
 # octopus
 
-[![ci](https://github.com/zy84338719/octopus/actions/workflows/ci.yml/badge.svg)](https://github.com/zy84338719/octopus/actions/workflows/ci.yml)
+[![ci](https://github.com/yi-nology/octopus/actions/workflows/ci.yml/badge.svg)](https://github.com/yi-nology/octopus/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Go 1.26+](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go)](go.mod)
 

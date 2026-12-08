@@ -7,9 +7,9 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 
-	submodel "github.com/zy84338719/octopus/biz/model/octopus_subscriber"
-	"github.com/zy84338719/octopus/internal/testdb"
-	"github.com/zy84338719/octopus/pkg"
+	submodel "github.com/yi-nology/octopus/biz/model/octopus_subscriber"
+	"github.com/yi-nology/octopus/internal/testdb"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // TestCreateRequiresSelfScope 创建口 scope 校验：非 admin 只能为自己创建，

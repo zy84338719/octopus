@@ -3,7 +3,7 @@ package dto
 import (
 	"math"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 func FromTaskTimer(t *models.TaskTimer, triggerTime int64) *TaskTimerResponse {

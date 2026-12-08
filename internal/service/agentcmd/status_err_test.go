@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // TestSentinelErrorsAreBizErrors 钉住哨兵错误的业务码映射（confirm 接口 404/400 语义）

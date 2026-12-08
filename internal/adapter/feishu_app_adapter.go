@@ -13,7 +13,7 @@ import (
 	"github.com/oekit/pkg/container"
 	"github.com/oekit/pkg/encoding"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // FeishuAppAdapter 飞书自建应用交互机器人：使用官方 SDK

@@ -15,11 +15,11 @@ import (
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 	"gorm.io/gorm"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/service/webhook"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/service/webhook"
 )
 
 // setupAsyncFixture 在 agent fixture 基础上装配 outbox worker（目标通道改为可编程假 HTTP 端点）

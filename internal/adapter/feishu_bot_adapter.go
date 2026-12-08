@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // FeishuBotAdapter 飞书自定义机器人（群 Webhook）：纯发送，支持 text/post/interactive。

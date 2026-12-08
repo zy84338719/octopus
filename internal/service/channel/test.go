@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // Test 测试通道配置：接入通道校验目标投递通道有效性；其余委托适配器 ConfigTester

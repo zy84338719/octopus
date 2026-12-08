@@ -3,10 +3,10 @@ package octopus_webhook
 import (
 	"context"
 
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/internal/middleware"
-	webhooksvc "github.com/zy84338719/octopus/internal/service/webhook"
 	mw "github.com/oekit/middleware"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/middleware"
+	webhooksvc "github.com/yi-nology/octopus/internal/service/webhook"
 
 	"github.com/cloudwego/hertz/pkg/app"
 

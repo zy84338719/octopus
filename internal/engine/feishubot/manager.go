@@ -17,7 +17,7 @@ import (
 	"github.com/oekit/concurrency/async"
 	"github.com/oekit/logx"
 
-	"github.com/zy84338719/octopus/pkg/botrun"
+	"github.com/yi-nology/octopus/pkg/botrun"
 )
 
 var log = logx.NewSlogLogger("octopus")

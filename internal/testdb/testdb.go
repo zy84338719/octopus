@@ -17,8 +17,8 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/zy84338719/octopus/internal/repository"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
+	"github.com/yi-nology/octopus/internal/repository"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
 )
 
 // Setup 标准测试库：临时 sqlite + 全量 AutoMigrate + SetDB + 全量仓储容器注入

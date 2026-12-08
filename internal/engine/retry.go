@@ -9,7 +9,7 @@ import (
 	retry "github.com/oekit/concurrency/retry"
 	retryhttpx "github.com/oekit/concurrency/retry/httpx"
 
-	"github.com/zy84338719/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/adapter"
 )
 
 // 重试策略常量（同步路径内联重试；异步路径由 outbox worker 按 next_retry_at 调度）

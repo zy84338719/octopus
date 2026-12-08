@@ -13,9 +13,9 @@ import (
 	"github.com/oekit/gormx"
 	"github.com/oekit/logx"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
 )
 
 var outboxLog = logx.NewSlogLogger("octopus-outbox")

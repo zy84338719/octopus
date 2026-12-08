@@ -16,14 +16,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/zy84338719/octopus/pkg/botrun"
+	"github.com/yi-nology/octopus/pkg/botrun"
 
 	"github.com/oekit/concurrency/async"
 	"github.com/oekit/concurrency/poll"
 	"github.com/oekit/concurrency/retry"
 	"github.com/oekit/logx"
 	"github.com/oekit/pkg/httpjson"
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 var log = logx.NewSlogLogger("octopus")

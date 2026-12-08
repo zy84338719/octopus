@@ -3,13 +3,13 @@ package octopus_send
 import (
 	"context"
 
-	sendmodel "github.com/zy84338719/octopus/biz/model/octopus_send"
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/middleware"
-	sendsvc "github.com/zy84338719/octopus/internal/service/send"
-	"github.com/zy84338719/octopus/pkg"
 	mw "github.com/oekit/middleware"
 	"github.com/oekit/pkg/ptrx"
+	sendmodel "github.com/yi-nology/octopus/biz/model/octopus_send"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/middleware"
+	sendsvc "github.com/yi-nology/octopus/internal/service/send"
+	"github.com/yi-nology/octopus/pkg"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

@@ -3,7 +3,7 @@ package common
 import (
 	"errors"
 
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 var (

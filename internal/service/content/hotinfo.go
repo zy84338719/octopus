@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/zy84338719/octopus/internal/nnsutil"
+	"github.com/yi-nology/octopus/internal/nnsutil"
 )
 
 func HotInfo(ctx context.Context, class string) string {

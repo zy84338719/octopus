@@ -36,14 +36,14 @@ import (
 	hertzlogrus "github.com/hertz-contrib/obs-opentelemetry/logging/logrus"
 	hertztracing "github.com/hertz-contrib/obs-opentelemetry/tracing"
 
-	"github.com/zy84338719/octopus/internal/config"
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/internal/middleware"
-	"github.com/zy84338719/octopus/internal/nnsutil"
-	"github.com/zy84338719/octopus/internal/rpchandler"
-	"github.com/zy84338719/octopus/internal/svc"
-	octopusrpcservice "github.com/zy84338719/octopus/kitex_gen/octopusrpc/octopusrpcservice"
-	"github.com/zy84338719/octopus/rpcx"
+	"github.com/yi-nology/octopus/internal/config"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/middleware"
+	"github.com/yi-nology/octopus/internal/nnsutil"
+	"github.com/yi-nology/octopus/internal/rpchandler"
+	"github.com/yi-nology/octopus/internal/svc"
+	octopusrpcservice "github.com/yi-nology/octopus/kitex_gen/octopusrpc/octopusrpcservice"
+	"github.com/yi-nology/octopus/rpcx"
 )
 
 var log = logx.NewSlogLogger("octopus")

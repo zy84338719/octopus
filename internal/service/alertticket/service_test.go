@@ -10,9 +10,9 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
 )
 
 func setupFixture(t *testing.T) *Service {

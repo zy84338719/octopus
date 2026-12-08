@@ -3,14 +3,14 @@ package octopus_ext
 import (
 	"context"
 
-	agentmodel "github.com/zy84338719/octopus/biz/model/octopus_agent_session"
-	apikeymodel "github.com/zy84338719/octopus/biz/model/octopus_apikey"
-	sendmodel "github.com/zy84338719/octopus/biz/model/octopus_send"
-	"github.com/zy84338719/octopus/internal/middleware"
-	agentsessionsvc "github.com/zy84338719/octopus/internal/service/agentsession"
-	sendsvc "github.com/zy84338719/octopus/internal/service/send"
 	mw "github.com/oekit/middleware"
 	"github.com/oekit/pkg/ptrx"
+	agentmodel "github.com/yi-nology/octopus/biz/model/octopus_agent_session"
+	apikeymodel "github.com/yi-nology/octopus/biz/model/octopus_apikey"
+	sendmodel "github.com/yi-nology/octopus/biz/model/octopus_send"
+	"github.com/yi-nology/octopus/internal/middleware"
+	agentsessionsvc "github.com/yi-nology/octopus/internal/service/agentsession"
+	sendsvc "github.com/yi-nology/octopus/internal/service/send"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

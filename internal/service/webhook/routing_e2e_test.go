@@ -16,10 +16,10 @@ import (
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 	"gorm.io/gorm"
 
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/service/webhook"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/service/webhook"
 )
 
 // multiCapture 多目标捕获（每个规则目标通道各一个 httptest server，按 URL 区分）

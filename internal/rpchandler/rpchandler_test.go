@@ -7,14 +7,14 @@ import (
 
 	"github.com/cloudwego/kitex/pkg/kerrors"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/rpchandler"
-	"github.com/zy84338719/octopus/internal/testdb"
-	octopusrpc "github.com/zy84338719/octopus/kitex_gen/octopusrpc"
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/rpchandler"
+	"github.com/yi-nology/octopus/internal/testdb"
+	octopusrpc "github.com/yi-nology/octopus/kitex_gen/octopusrpc"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // rpcFakeAdapter 可编程假适配器（注册为通道类型 rpc_fake）

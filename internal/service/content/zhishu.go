@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/oekit/pkg/stringx"
-	"github.com/zy84338719/octopus/internal/nnsutil"
+	"github.com/yi-nology/octopus/internal/nnsutil"
 )
 
 func Zhishu(ctx context.Context, config interface{}) string {

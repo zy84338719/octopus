@@ -12,16 +12,16 @@ import (
 	"github.com/oekit/concurrency/loop"
 	"github.com/oekit/redisx"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/engine/feishubot"
-	wecombot "github.com/zy84338719/octopus/internal/engine/wecombot"
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/service/agentcmd"
-	"github.com/zy84338719/octopus/pkg/telegram"
-	"github.com/zy84338719/octopus/pkg/weixinclaw"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/engine/feishubot"
+	wecombot "github.com/yi-nology/octopus/internal/engine/wecombot"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/service/agentcmd"
+	"github.com/yi-nology/octopus/pkg/telegram"
+	"github.com/yi-nology/octopus/pkg/weixinclaw"
 )
 
 // botReconcileInterval 长连接巡检周期：加载新启用通道、关停已停用通道

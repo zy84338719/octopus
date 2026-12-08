@@ -10,7 +10,7 @@ import (
 	"github.com/oekit/gormx"
 	"github.com/oekit/gormx/datatypes"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // upsertAlertTicket 建立或刷新 firing 工单（去重/升级共用一张表）。

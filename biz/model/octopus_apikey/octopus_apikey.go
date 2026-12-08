@@ -5,7 +5,7 @@ package octopus_apikey
 import (
 	"fmt"
 	"github.com/apache/thrift/lib/go/thrift"
-	"github.com/zy84338719/octopus/biz/model/base"
+	"github.com/yi-nology/octopus/biz/model/base"
 )
 
 // ─── ApiKey 数据结构 ─────────────────────────────────────────────────────────

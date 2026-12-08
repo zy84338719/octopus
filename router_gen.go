@@ -3,7 +3,7 @@
 package main
 
 import (
-	router "github.com/zy84338719/octopus/biz/router"
+	router "github.com/yi-nology/octopus/biz/router"
 
 	"github.com/cloudwego/hertz/pkg/app/server"
 )

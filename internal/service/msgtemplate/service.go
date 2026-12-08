@@ -4,12 +4,12 @@ import (
 	"context"
 	"fmt"
 
-	octopus_msg_template "github.com/zy84338719/octopus/biz/model/octopus_msg_template"
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	servicecommon "github.com/zy84338719/octopus/internal/service/common"
-	"github.com/zy84338719/octopus/pkg"
+	octopus_msg_template "github.com/yi-nology/octopus/biz/model/octopus_msg_template"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	servicecommon "github.com/yi-nology/octopus/internal/service/common"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 var ErrMsgTemplateNameDuplicate = pkg.NewBadRequest("消息模板名称已存在")

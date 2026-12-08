@@ -3,11 +3,11 @@ package octopus_channel
 import (
 	"context"
 
-	channelmodel "github.com/zy84338719/octopus/biz/model/octopus_channel"
-	"github.com/zy84338719/octopus/internal/dto"
-	"github.com/zy84338719/octopus/internal/middleware"
-	channelsvc "github.com/zy84338719/octopus/internal/service/channel"
 	mw "github.com/oekit/middleware"
+	channelmodel "github.com/yi-nology/octopus/biz/model/octopus_channel"
+	"github.com/yi-nology/octopus/internal/dto"
+	"github.com/yi-nology/octopus/internal/middleware"
+	channelsvc "github.com/yi-nology/octopus/internal/service/channel"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

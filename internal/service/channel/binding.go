@@ -7,9 +7,9 @@ import (
 	"encoding/json"
 
 	qrcode "github.com/skip2/go-qrcode"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/pkg"
-	"github.com/zy84338719/octopus/pkg/weixinclaw"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg/weixinclaw"
 )
 
 // ---- 微信 ClawBot 扫码绑定 ----

@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // TestSensitiveFieldsRegisteredForAllTypes 安全绊线：登记表（ValidChannelTypes）里的每个

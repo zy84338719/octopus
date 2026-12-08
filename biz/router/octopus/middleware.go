@@ -5,7 +5,7 @@ package octopus
 import (
 	"github.com/cloudwego/hertz/pkg/app"
 
-	"github.com/zy84338719/octopus/internal/middleware"
+	"github.com/yi-nology/octopus/internal/middleware"
 )
 
 func rootMw() []app.HandlerFunc {

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // ─── Repository 接口定义 ─────────────────────────────────────────────────────

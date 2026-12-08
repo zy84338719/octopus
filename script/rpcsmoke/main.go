@@ -15,9 +15,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/zy84338719/octopus/internal/rpchandler"
-	"github.com/zy84338719/octopus/kitex_gen/octopusrpc"
-	"github.com/zy84338719/octopus/rpcx"
+	"github.com/yi-nology/octopus/internal/rpchandler"
+	"github.com/yi-nology/octopus/kitex_gen/octopusrpc"
+	"github.com/yi-nology/octopus/rpcx"
 )
 
 func main() {

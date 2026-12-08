@@ -10,7 +10,7 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/zy84338719/octopus/pkg/templateutil"
+	"github.com/yi-nology/octopus/pkg/templateutil"
 )
 
 // maxTemplateLength 单个模板内容最大字节数（防止超大模板 DoS）

@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/service/webhook"
-	"github.com/zy84338719/octopus/internal/testdb"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/service/webhook"
+	"github.com/yi-nology/octopus/internal/testdb"
 )
 
 // TestIngestSnapshot_InvalidationOnChannelChange 钉住快照失效语义：

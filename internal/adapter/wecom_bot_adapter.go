@@ -10,7 +10,7 @@ import (
 
 	"github.com/oekit/authx/hash"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // WecomBotAdapter 企业微信智能机器人（群机器人 webhook）：发送 text/markdown/

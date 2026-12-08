@@ -1,4 +1,4 @@
-module github.com/zy84338719/octopus
+module github.com/yi-nology/octopus
 
 go 1.26.12
 

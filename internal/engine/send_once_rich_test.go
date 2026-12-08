@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
 
 	"github.com/stretchr/testify/assert"
 )

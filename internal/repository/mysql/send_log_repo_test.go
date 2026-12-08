@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/assert"

@@ -17,7 +17,7 @@ import (
 	"time"
 
 	"github.com/oekit/pkg/httpjson"
-	"github.com/zy84338719/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/infra"
 )
 
 // sharedHttpClient 出站共享客户端（infra 单例：SSRF 拨号 + trace 透传）。

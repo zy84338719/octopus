@@ -23,13 +23,13 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/zy84338719/octopus/internal/repository"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
-	"github.com/zy84338719/octopus/internal/rpchandler"
-	octopusrpc "github.com/zy84338719/octopus/kitex_gen/octopusrpc"
-	octopusrpcservice "github.com/zy84338719/octopus/kitex_gen/octopusrpc/octopusrpcservice"
-	"github.com/zy84338719/octopus/pkg"
-	"github.com/zy84338719/octopus/rpcx"
+	"github.com/yi-nology/octopus/internal/repository"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
+	"github.com/yi-nology/octopus/internal/rpchandler"
+	octopusrpc "github.com/yi-nology/octopus/kitex_gen/octopusrpc"
+	octopusrpcservice "github.com/yi-nology/octopus/kitex_gen/octopusrpc/octopusrpcservice"
+	"github.com/yi-nology/octopus/pkg"
+	"github.com/yi-nology/octopus/rpcx"
 )
 
 // setupRepoFixture 临时 sqlite 仓储（TriggerTaskByToken 走 service 层需要 TaskTimer 仓）

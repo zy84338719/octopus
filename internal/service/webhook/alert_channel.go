@@ -8,7 +8,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // AlertChannelRequest 告警接入通道请求

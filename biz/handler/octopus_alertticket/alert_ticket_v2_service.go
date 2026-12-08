@@ -3,12 +3,12 @@ package octopus_alertticket
 import (
 	"context"
 
-	ticketmodel "github.com/zy84338719/octopus/biz/model/octopus_alert_ticket"
-	"github.com/zy84338719/octopus/internal/middleware"
-	"github.com/zy84338719/octopus/internal/models"
-	ticketsvc "github.com/zy84338719/octopus/internal/service/alertticket"
 	mw "github.com/oekit/middleware"
 	"github.com/oekit/pkg/ptrx"
+	ticketmodel "github.com/yi-nology/octopus/biz/model/octopus_alert_ticket"
+	"github.com/yi-nology/octopus/internal/middleware"
+	"github.com/yi-nology/octopus/internal/models"
+	ticketsvc "github.com/yi-nology/octopus/internal/service/alertticket"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

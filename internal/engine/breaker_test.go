@@ -10,8 +10,8 @@ import (
 	"github.com/oekit/concurrency/breaker"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // funcAdapter 可编程假适配器：按脚本返回结果，记录调用次数

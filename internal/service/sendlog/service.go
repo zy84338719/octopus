@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/oekit/pkg/timex"
-	octopus_send_log "github.com/zy84338719/octopus/biz/model/octopus_send_log"
-	"github.com/zy84338719/octopus/internal/dto"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/pkg"
+	octopus_send_log "github.com/yi-nology/octopus/biz/model/octopus_send_log"
+	"github.com/yi-nology/octopus/internal/dto"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 type SendLogService struct {

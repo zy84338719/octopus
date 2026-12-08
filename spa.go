@@ -7,7 +7,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/zy84338719/octopus/public"
+	"github.com/yi-nology/octopus/public"
 
 	"github.com/cloudwego/hertz/pkg/app"
 	"github.com/cloudwego/hertz/pkg/app/server"

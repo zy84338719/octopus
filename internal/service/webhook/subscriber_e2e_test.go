@@ -11,9 +11,9 @@ import (
 	"github.com/oekit/gormx/datatypes"
 	"gorm.io/gorm"
 
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/service/webhook"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/service/webhook"
 )
 
 // setupSubscriberFixture 在规则 fixture 基础上预置订阅人与两个订阅目标通道

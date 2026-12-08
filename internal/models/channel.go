@@ -3,8 +3,8 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
-	"github.com/zy84338719/octopus/pkg/crypto"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/crypto"
 
 	"gorm.io/gorm"
 )

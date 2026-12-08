@@ -6,9 +6,9 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/testdb"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/testdb"
 )
 
 // TestResolveSendContentTemplateScope 模板渲染按调用者 scope：跨租户 templateId

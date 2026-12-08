@@ -20,8 +20,8 @@ import (
 	kitexserver "github.com/cloudwego/kitex/server"
 	"github.com/cloudwego/kitex/transport"
 
-	octopusrpc "github.com/zy84338719/octopus/kitex_gen/octopusrpc"
-	octopusrpcservice "github.com/zy84338719/octopus/kitex_gen/octopusrpc/octopusrpcservice"
+	octopusrpc "github.com/yi-nology/octopus/kitex_gen/octopusrpc"
+	octopusrpcservice "github.com/yi-nology/octopus/kitex_gen/octopusrpc/octopusrpcservice"
 )
 
 type probeHandler struct{ err error }

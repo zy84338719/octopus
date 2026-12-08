@@ -9,7 +9,7 @@ import (
 	oekitconfig "github.com/oekit/core/config"
 	"github.com/oekit/redisx"
 
-	"github.com/zy84338719/octopus/internal/config"
+	"github.com/yi-nology/octopus/internal/config"
 
 	"gorm.io/gorm"
 )

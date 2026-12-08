@@ -3,11 +3,11 @@ package octopus_subscriber
 import (
 	"context"
 
-	submodel "github.com/zy84338719/octopus/biz/model/octopus_subscriber"
-	"github.com/zy84338719/octopus/internal/middleware"
-	subsvc "github.com/zy84338719/octopus/internal/service/subscriber"
 	mw "github.com/oekit/middleware"
 	"github.com/oekit/pkg/ptrx"
+	submodel "github.com/yi-nology/octopus/biz/model/octopus_subscriber"
+	"github.com/yi-nology/octopus/internal/middleware"
+	subsvc "github.com/yi-nology/octopus/internal/service/subscriber"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

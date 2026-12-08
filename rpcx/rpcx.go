@@ -19,7 +19,7 @@ import (
 
 	"github.com/cloudwego/kitex/client"
 
-	octopusrpcservice "github.com/zy84338719/octopus/kitex_gen/octopusrpc/octopusrpcservice"
+	octopusrpcservice "github.com/yi-nology/octopus/kitex_gen/octopusrpc/octopusrpcservice"
 )
 
 // ServiceName 是 octopus RPC 端点在 NNS 的注册/发现服务名（main.go 以 RegisterAs

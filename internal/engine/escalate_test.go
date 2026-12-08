@@ -7,8 +7,8 @@ import (
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 	"github.com/oekit/gormx/datatypes"
 
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // TestEscalateAlertTicket firing 工单到期 → 升级通道重发，限次后停止

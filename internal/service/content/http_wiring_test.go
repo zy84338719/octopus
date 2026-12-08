@@ -10,7 +10,7 @@ import (
 
 	"github.com/oekit/pkg/urlguard"
 
-	"github.com/zy84338719/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/infra"
 )
 
 func allowPrivateGuard(t *testing.T) {

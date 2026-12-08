@@ -8,10 +8,10 @@ import (
 
 	"github.com/oekit/logx"
 
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	servicecommon "github.com/zy84338719/octopus/internal/service/common"
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	servicecommon "github.com/yi-nology/octopus/internal/service/common"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 var log = logx.NewSlogLogger("octopus-alert-ticket")

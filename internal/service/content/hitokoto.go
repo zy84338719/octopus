@@ -3,7 +3,7 @@ package content
 import (
 	"context"
 
-	"github.com/zy84338719/octopus/internal/nnsutil"
+	"github.com/yi-nology/octopus/internal/nnsutil"
 )
 
 func Hitokoto(ctx context.Context) string {

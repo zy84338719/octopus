@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // miniSMTPServer 最小 SMTP 会话：按状态机应答并捕获信封与 DATA 全文

@@ -3,12 +3,12 @@ package octopus_agent
 import (
 	"context"
 
-	agentmodel "github.com/zy84338719/octopus/biz/model/octopus_agent_session"
-	"github.com/zy84338719/octopus/internal/middleware"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/service/agentsession"
 	mw "github.com/oekit/middleware"
 	"github.com/oekit/pkg/ptrx"
+	agentmodel "github.com/yi-nology/octopus/biz/model/octopus_agent_session"
+	"github.com/yi-nology/octopus/internal/middleware"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/service/agentsession"
 
 	"github.com/cloudwego/hertz/pkg/app"
 )

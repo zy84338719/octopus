@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/zy84338719/octopus/internal/rpchandler"
-	octopusrpc "github.com/zy84338719/octopus/kitex_gen/octopusrpc"
+	"github.com/yi-nology/octopus/internal/rpchandler"
+	octopusrpc "github.com/yi-nology/octopus/kitex_gen/octopusrpc"
 )
 
 func TestHandlerDirectTrigger(t *testing.T) {

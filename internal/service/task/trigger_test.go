@@ -7,9 +7,9 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 
-	"github.com/zy84338719/octopus/internal/models"
-	servicecommon "github.com/zy84338719/octopus/internal/service/common"
-	"github.com/zy84338719/octopus/internal/testdb"
+	"github.com/yi-nology/octopus/internal/models"
+	servicecommon "github.com/yi-nology/octopus/internal/service/common"
+	"github.com/yi-nology/octopus/internal/testdb"
 )
 
 // TestTriggerByTokenHashedIndex 触发凭证索引语义：sha256 哈希键 O(1) 定位、

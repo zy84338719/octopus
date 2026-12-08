@@ -3,7 +3,7 @@ package octopusrpcservice
 
 import (
 	server "github.com/cloudwego/kitex/server"
-	octopusrpc "github.com/zy84338719/octopus/kitex_gen/octopusrpc"
+	octopusrpc "github.com/yi-nology/octopus/kitex_gen/octopusrpc"
 )
 
 // NewServer creates a server.Server with the given handler and options.

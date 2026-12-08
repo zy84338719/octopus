@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	apikeymodel "github.com/zy84338719/octopus/biz/model/octopus_apikey"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
-	"github.com/zy84338719/octopus/pkg"
+	apikeymodel "github.com/yi-nology/octopus/biz/model/octopus_apikey"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
+	"github.com/yi-nology/octopus/pkg"
 
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/assert"

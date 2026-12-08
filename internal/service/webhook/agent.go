@@ -4,7 +4,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // AgentNotifyPayload 智能体平台（zcode / codex / cc 等）的通用通知 payload。

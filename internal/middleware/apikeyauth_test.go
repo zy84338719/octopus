@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	apikeymodel "github.com/zy84338719/octopus/biz/model/octopus_apikey"
-	"github.com/zy84338719/octopus/internal/repository"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
-	apikeysvc "github.com/zy84338719/octopus/internal/service/apikey"
+	apikeymodel "github.com/yi-nology/octopus/biz/model/octopus_apikey"
+	"github.com/yi-nology/octopus/internal/repository"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
+	apikeysvc "github.com/yi-nology/octopus/internal/service/apikey"
 
 	"github.com/cloudwego/hertz/pkg/app"
 	"github.com/cloudwego/hertz/pkg/app/server"

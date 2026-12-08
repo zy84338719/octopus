@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // slackChatPostURL Bot 模式的 chat.postMessage 端点（包级变量：测试可替换指向 httptest；

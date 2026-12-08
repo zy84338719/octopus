@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // WeixinClawAdapter 微信 ClawBot（iLink 个人号）交互机器人通道。

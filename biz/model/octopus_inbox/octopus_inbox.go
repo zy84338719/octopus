@@ -5,7 +5,7 @@ package octopus_inbox
 import (
 	"fmt"
 	"github.com/apache/thrift/lib/go/thrift"
-	"github.com/zy84338719/octopus/biz/model/base"
+	"github.com/yi-nology/octopus/biz/model/base"
 )
 
 // ─── Inbox 数据结构 ──────────────────────────────────────────────────────────

@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // ChannelView 通道视图（库化边界）：适配器消费的最小通道契约。

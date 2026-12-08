@@ -27,8 +27,8 @@ spec:
         kubernetes.io/arch: arm64
       containers:
         - name: openresty
-          # 部署前更新为当前构建 tag：ghcr.io/zy84338719/octopus-web:main-$(git rev-parse --short HEAD)
-          image: ghcr.io/zy84338719/octopus-web:main-0000000
+          # 部署前更新为当前构建 tag：ghcr.io/yi-nology/octopus-web:main-$(git rev-parse --short HEAD)
+          image: ghcr.io/yi-nology/octopus-web:main-0000000
           imagePullPolicy: Always
           securityContext:
             runAsNonRoot: true

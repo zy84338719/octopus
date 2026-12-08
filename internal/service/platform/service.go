@@ -7,13 +7,13 @@ import (
 	"sync"
 
 	"github.com/oekit/gormx"
-	octopus_platform "github.com/zy84338719/octopus/biz/model/octopus_platform"
-	"github.com/zy84338719/octopus/internal/adapter"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/repository"
-	"github.com/zy84338719/octopus/internal/service/audit"
-	"github.com/zy84338719/octopus/internal/service/common"
-	"github.com/zy84338719/octopus/pkg/validator"
+	octopus_platform "github.com/yi-nology/octopus/biz/model/octopus_platform"
+	"github.com/yi-nology/octopus/internal/adapter"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/repository"
+	"github.com/yi-nology/octopus/internal/service/audit"
+	"github.com/yi-nology/octopus/internal/service/common"
+	"github.com/yi-nology/octopus/pkg/validator"
 )
 
 type PlatformService struct {

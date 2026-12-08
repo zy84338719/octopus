@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/zy84338719/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/models"
 )
 
 // escalationMaxBatch 单轮升级/提醒检查处理的工单与会话数量上限（防止故障风暴时 worker 被打满）

@@ -7,9 +7,9 @@ import (
 	"github.com/oekit/hertz/health/redischeck"
 	"github.com/oekit/hertz/metrics"
 	mw "github.com/oekit/middleware"
-	"github.com/zy84338719/octopus/internal/infra"
-	"github.com/zy84338719/octopus/internal/middleware"
-	"github.com/zy84338719/octopus/swagger"
+	"github.com/yi-nology/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/middleware"
+	"github.com/yi-nology/octopus/swagger"
 
 	"github.com/cloudwego/hertz/pkg/app"
 	"github.com/cloudwego/hertz/pkg/app/server"

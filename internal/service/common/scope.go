@@ -1,7 +1,7 @@
 package common
 
 import (
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // CheckScope 数据可见性校验：admin 全量可见，其余仅本人创建的数据。

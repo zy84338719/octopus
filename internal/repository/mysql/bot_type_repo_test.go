@@ -6,9 +6,9 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 
-	"github.com/zy84338719/octopus/internal/models"
-	repomysql "github.com/zy84338719/octopus/internal/repository/mysql"
-	"github.com/zy84338719/octopus/internal/testdb"
+	"github.com/yi-nology/octopus/internal/models"
+	repomysql "github.com/yi-nology/octopus/internal/repository/mysql"
+	"github.com/yi-nology/octopus/internal/testdb"
 )
 
 // TestMaxTypeIncludesSoftDeleted 平台类型分配必须把软删除行计入：type 唯一

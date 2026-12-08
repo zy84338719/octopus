@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/oekit/pkg/timex"
-	"github.com/zy84338719/octopus/internal/infra"
+	"github.com/yi-nology/octopus/internal/infra"
 
 	"github.com/redis/go-redis/v9"
 )

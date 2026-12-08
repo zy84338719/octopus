@@ -5,7 +5,7 @@ package octopus_subscriber
 import (
 	"fmt"
 	"github.com/apache/thrift/lib/go/thrift"
-	"github.com/zy84338719/octopus/biz/model/base"
+	"github.com/yi-nology/octopus/biz/model/base"
 )
 
 // ─── Subscriber 数据结构 ─────────────────────────────────────────────────────

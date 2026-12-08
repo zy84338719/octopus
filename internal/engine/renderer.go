@@ -8,8 +8,8 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/zy84338719/octopus/pkg"
-	"github.com/zy84338719/octopus/pkg/templateutil"
+	"github.com/yi-nology/octopus/pkg"
+	"github.com/yi-nology/octopus/pkg/templateutil"
 )
 
 var varKeyRe = regexp.MustCompile(`\{\{\s*\.(\w+)`)

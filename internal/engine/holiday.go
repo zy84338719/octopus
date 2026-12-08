@@ -8,7 +8,7 @@ import (
 	"github.com/oekit/logx"
 	"github.com/oekit/pkg/cache"
 
-	"github.com/zy84338719/octopus/internal/nnsutil"
+	"github.com/yi-nology/octopus/internal/nnsutil"
 )
 
 var holidayLog = logx.NewSlogLogger("octopus-holiday")

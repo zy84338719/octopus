@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zy84338719/octopus/internal/engine"
+	"github.com/yi-nology/octopus/internal/engine"
 )
 
 const alertmanagerPayload = `{

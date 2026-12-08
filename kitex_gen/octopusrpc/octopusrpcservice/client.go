@@ -6,7 +6,7 @@ import (
 	"context"
 	client "github.com/cloudwego/kitex/client"
 	callopt "github.com/cloudwego/kitex/client/callopt"
-	octopusrpc "github.com/zy84338719/octopus/kitex_gen/octopusrpc"
+	octopusrpc "github.com/yi-nology/octopus/kitex_gen/octopusrpc"
 )
 
 // Client is designed to provide IDL-compatible methods with call-option parameter for kitex framework.

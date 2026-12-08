@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/zy84338719/octopus/pkg/channelcfg"
+	"github.com/yi-nology/octopus/pkg/channelcfg"
 )
 
 // DingtalkWorkAdapter 通道适配器：钉钉工作通知

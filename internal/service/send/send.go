@@ -5,8 +5,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/zy84338719/octopus/internal/engine"
-	"github.com/zy84338719/octopus/pkg"
+	"github.com/yi-nology/octopus/internal/engine"
+	"github.com/yi-nology/octopus/pkg"
 )
 
 // errSendNotReady 发送设施未初始化（dispatcher 由 svc 装配后发布到 engine.DefaultDispatcher）

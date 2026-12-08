@@ -6,9 +6,9 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/common/test/assert"
 
-	octopus_task "github.com/zy84338719/octopus/biz/model/octopus_task"
-	"github.com/zy84338719/octopus/internal/models"
-	"github.com/zy84338719/octopus/internal/testdb"
+	octopus_task "github.com/yi-nology/octopus/biz/model/octopus_task"
+	"github.com/yi-nology/octopus/internal/models"
+	"github.com/yi-nology/octopus/internal/testdb"
 )
 
 // TestUpdatePersistsZeroValues 任务更新必须能落零值：digest_window_hours 关回 0、
