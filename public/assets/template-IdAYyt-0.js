@@ -1,0 +1,1 @@
+import{B as a,Q as e}from"./index-DkjBIlNT.js";const s=t=>a("/api/v2/msg-template/list"),m=t=>e("/api/v2/msg-template/create",t),l=t=>e("/api/v2/msg-template/update",t),o=t=>e("/api/v2/msg-template/delete",{id:t});export{l as a,m as b,o as c,s as t};
