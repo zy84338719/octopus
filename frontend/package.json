@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "cron-parser": "^5.5.0",
+    "cron-parser": "^5.10.7",
     "pinia": "^2.1.7",
     "vue": "^3.5.47",
     "vue-router": "^4.3.0"

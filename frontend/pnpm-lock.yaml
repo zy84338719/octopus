@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       cron-parser:
-        specifier: ^5.5.0
-        version: 5.10.1
+        specifier: ^5.10.7
+        version: 5.10.7
       pinia:
         specifier: ^2.1.7
         version: 2.3.1(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3))
@@ -541,8 +541,8 @@ packages:
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
 
-  cron-parser@5.10.1:
-    resolution: {integrity: sha512-pKRrRagItwk9rGIStcUyMxFX34x56zoX3KDf9HJ4ttwkXIK1qxK63EvXvEDmlxI9AdPJ+Y7TEKRftRlW5eSS7A==}
+  cron-parser@5.10.7:
+    resolution: {integrity: sha512-ST6Y7vq40qyah/5sGTKpj2DpABiRL9khy8xC+amICUXbwAWXzzzWs11wxyV/hG+SVQHMLyUKRxBZpqElsJo8+Q==}
     engines: {node: '>=18'}
 
   csstype@3.2.4:
@@ -1178,7 +1178,7 @@ snapshots:
 
   alien-signals@3.2.1: {}
 
-  cron-parser@5.10.1:
+  cron-parser@5.10.7:
     dependencies:
       luxon: 3.7.2
 
