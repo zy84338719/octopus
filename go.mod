@@ -11,7 +11,7 @@ require (
 	github.com/cloudwego/gopkg v0.2.1
 	github.com/cloudwego/hertz v0.10.6
 	github.com/cloudwego/kitex v0.16.4
-	github.com/expr-lang/expr v1.18.0
+	github.com/expr-lang/expr v1.18.1
 	github.com/glebarez/sqlite v1.11.0
 	github.com/go-sphere/wecom-aibot-go-sdk v1.0.6
 	github.com/hertz-contrib/cors v0.1.0
