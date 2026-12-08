@@ -242,6 +242,37 @@ func TestSatoriSend(t *testing.T) {
 	}
 }
 
+func TestMattermostSend(t *testing.T) {
+	allowPrivateGuard(t)
+	var gotPath, gotAuth, gotBody string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotPath = r.URL.Path
+		gotAuth = r.Header.Get("Authorization")
+		b, _ := io.ReadAll(r.Body)
+		gotBody = string(b)
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"id":"post-1"}`))
+	}))
+	defer srv.Close()
+
+	adp := NewMattermostAdapter()
+	view := langbotFakeView{cfg: channelcfg.ChannelConfig{
+		ServerUrl:   srv.URL,
+		AccessToken: "mm-token",
+		ChannelId:   "channel-1",
+	}}
+	if _, err := adp.Send(context.Background(), view, "hello mattermost", ""); err != nil {
+		t.Fatalf("send failed: %v", err)
+	}
+	if gotPath != "/api/v4/posts" || gotAuth != "Bearer mm-token" {
+		t.Fatalf("path=%s auth=%s", gotPath, gotAuth)
+	}
+	var payload map[string]interface{}
+	if json.Unmarshal([]byte(gotBody), &payload) != nil || payload["channel_id"] != "channel-1" || payload["message"] != "hello mattermost" {
+		t.Fatalf("payload=%s", gotBody)
+	}
+}
+
 func TestLangBotAdaptersValidateConfig(t *testing.T) {
 	cases := []struct {
 		name string
@@ -253,6 +284,7 @@ func TestLangBotAdaptersValidateConfig(t *testing.T) {
 		{"line", NewLineAdapter(), map[string]interface{}{"channel_access_token": "t", "target_id": "U1"}},
 		{"kook", NewKookAdapter(), map[string]interface{}{"token": "t", "target_type": "group", "channel_id": "c1"}},
 		{"matrix", NewMatrixAdapter(), map[string]interface{}{"homeserver_url": "https://matrix.org", "access_token": "t", "room_id": "!r:m"}},
+		{"mattermost", NewMattermostAdapter(), map[string]interface{}{"server_url": "https://mm.example.com", "access_token": "t", "channel_id": "c1"}},
 		{"satori", NewSatoriAdapter(), map[string]interface{}{"api_base": "http://127.0.0.1:5600/v1", "token": "t", "channel_id": "c1"}},
 	}
 	for _, tc := range cases {

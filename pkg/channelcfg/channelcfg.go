@@ -101,6 +101,7 @@ type ChannelConfig struct {
 	TargetType         string `json:"target_type,omitempty"`          // onebot: group/private; qq_official: channel/group/c2c; kook: group/person
 	TargetId           string `json:"target_id,omitempty"`            // 目标群/用户/频道 ID（onebot/qq_official/line）
 	HomeserverUrl      string `json:"homeserver_url,omitempty"`       // Matrix homeserver
+	ServerUrl          string `json:"server_url,omitempty"`           // Mattermost server URL
 	RoomId             string `json:"room_id,omitempty"`              // Matrix room ID
 	ChannelAccessToken string `json:"channel_access_token,omitempty"` // LINE Messaging API channel access token
 	MsgId              string `json:"msg_id,omitempty"`               // QQ 官方被动回复的 msg_id（可选）
@@ -227,6 +228,8 @@ func (c *ChannelConfig) GetSensitiveFields(channelType string) []*string {
 	case "kook":
 		return []*string{&c.Token}
 	case "matrix":
+		return []*string{&c.AccessToken}
+	case "mattermost":
 		return []*string{&c.AccessToken}
 	case "satori":
 		return []*string{&c.Token}

@@ -32,6 +32,7 @@ var ValidChannelTypes = map[string]string{
 	"line":          "LINE",
 	"kook":          "KOOK",
 	"matrix":        "Matrix",
+	"mattermost":    "Mattermost",
 	"satori":        "Satori",
 }
 
@@ -78,6 +79,7 @@ func getTypeDescription(t string) string {
 		"line":          "LINE Messaging API：Push Message 文本消息",
 		"kook":          "KOOK 机器人：频道/私聊文本或 KMarkdown",
 		"matrix":        "Matrix：向指定 Room 发送 m.text 消息",
+		"mattermost":    "Mattermost：通过 REST API 向指定频道发送消息",
 		"satori":        "Satori 协议：通过 message.create 发送消息（可对接 OneBot 等实现）",
 	}
 	if d, ok := descs[t]; ok {
@@ -238,6 +240,11 @@ func getTypeConfigSchema(t string) string {
 			{"key":"api_base","label":"Satori API 地址","type":"string","required":true,"placeholder":"如 http://127.0.0.1:5600/v1"},
 			{"key":"token","label":"Token","type":"password","required":true},
 			{"key":"channel_id","label":"Channel ID","type":"string","required":true}
+		]}`,
+		"mattermost": `{"fields":[
+			{"key":"server_url","label":"Mattermost 服务地址","type":"string","required":true,"placeholder":"如 https://mattermost.example.com"},
+			{"key":"access_token","label":"Access Token","type":"password","required":true},
+			{"key":"channel_id","label":"频道 ID","type":"string","required":true}
 		]}`,
 	}
 	if s, ok := schemas[t]; ok {

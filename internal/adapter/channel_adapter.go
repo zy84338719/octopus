@@ -108,6 +108,7 @@ func InitChannelAdapters() {
 	RegisterChannelAdapter("line", NewLineAdapter())
 	RegisterChannelAdapter("kook", NewKookAdapter())
 	RegisterChannelAdapter("matrix", NewMatrixAdapter())
+	RegisterChannelAdapter("mattermost", NewMattermostAdapter())
 	RegisterChannelAdapter("satori", NewSatoriAdapter())
 	// sms 适配器需要云 SDK 依赖，后续按需添加
 }

@@ -32,6 +32,7 @@ func TestGetSensitiveFieldsRegistry(t *testing.T) {
 		"line":          {"channel_access_token"},
 		"kook":          {"token"},
 		"matrix":        {"access_token"},
+		"mattermost":    {"access_token"},
 		"satori":        {"token"},
 	}
 

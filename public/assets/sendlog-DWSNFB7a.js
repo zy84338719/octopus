@@ -1,0 +1,1 @@
+import{B as o}from"./index-Bo1QpOCV.js";function i(n){const s=Object.entries(n).filter(([,t])=>t!=null&&t!=="").map(([t,e])=>`${t}=${encodeURIComponent(String(e))}`);return s.length?"?"+s.join("&"):""}const r=n=>o("/api/v2/sendlog/list"+i({...n})),g=()=>o("/api/v2/sendlog/stats");export{r as a,g as s};

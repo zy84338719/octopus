@@ -26,6 +26,7 @@ export const channelTypeNames: Record<string, string> = {
   line: 'LINE',
   kook: 'KOOK',
   matrix: 'Matrix',
+  mattermost: 'Mattermost',
   satori: 'Satori',
 }
 
