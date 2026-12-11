@@ -4,6 +4,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Go 1.26+](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go)](go.mod)
 
+> **📌 继任版本已发布：[octopus-v2](https://github.com/yi-nology/octopus-v2)** —— 以 WASM
+> 沙箱插件承载 20 种通道（新增通道零核心改动）、声明式告警路由、agent 通知闭环（IM 指令
+> 确认）、收件箱/digest、集成方 API Key。新特性开发集中于 v2；本仓进入维护模式，继续接收
+> 安全修复。English: octopus-v2 is the actively developed successor of this project.
+
 消息模板平台 + 消息发送通知平台：管理消息模板、通道配置、定时任务、发送日志，支持 24 种通道类型（Webhook / 邮件 / 飞书 / 企业微信 / 钉钉 / Telegram / Slack / Discord / 微信 ClawBot / OneBot（QQ）/ QQ 官方机器人 / LINE / KOOK / Matrix / Mattermost / Satori / OpenClaw 等），内置 **Prometheus / zeus 任务 / 智能体（zcode、codex、cc 等）三类告警接入**与声明式路由编排。
 
 技术栈：CloudWeGo Hertz · Go · GORM (MySQL/SQLite/PostgreSQL) · Redis · Nacos · Vue 3 + TypeScript（前端构建产物内嵌进二进制，单文件部署）。
